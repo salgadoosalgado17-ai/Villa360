@@ -1,0 +1,1519 @@
+[
+{
+  "model": "visitantes.categoria",
+  "pk": 1,
+  "fields": {
+    "nombre": "Lugares",
+    "nombre_imagen": "img3.jpeg"
+  }
+},
+{
+  "model": "visitantes.categoria",
+  "pk": 4,
+  "fields": {
+    "nombre": "Artesanias",
+    "nombre_imagen": "img4.jpeg"
+  }
+},
+{
+  "model": "visitantes.categoria",
+  "pk": 5,
+  "fields": {
+    "nombre": "Gastronomia",
+    "nombre_imagen": "img5.jpeg"
+  }
+},
+{
+  "model": "visitantes.categoria",
+  "pk": 7,
+  "fields": {
+    "nombre": "Festividades",
+    "nombre_imagen": "img38.jpeg"
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 1,
+  "fields": {
+    "titulo": "Chalmita",
+    "descripcion": "Lindo lugar con un paisaje acuatico de picinas listo para visitar en vacaciones, rico en dulces artesanales y artesanias",
+    "nombre_imagen": "img6.jpeg",
+    "imagen": "",
+    "categoria": 1,
+    "link_maps": "https://maps.app.goo.gl/MHhkQbHonhBXvFw46"
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 2,
+  "fields": {
+    "titulo": "Santuario de la Mariposa Monarca",
+    "descripcion": "Atractivo lugar con una altitud elevada donde se puede apreciar una linda vista de las mariposas monarcas en villa de allende",
+    "nombre_imagen": "img7.jpeg",
+    "imagen": "",
+    "categoria": 1,
+    "link_maps": "https://maps.app.goo.gl/EnbSxTWqVmfWy7Fo6"
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 3,
+  "fields": {
+    "titulo": "Valle Escondido (Disney2)",
+    "descripcion": "Estructura atractiva de un castillo que se puede ver a simple vista ideal para su visualización turística",
+    "nombre_imagen": "img8.jpeg",
+    "imagen": "",
+    "categoria": 1,
+    "link_maps": "https://maps.app.goo.gl/SN6j3KR8xHW8wvmm8"
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 4,
+  "fields": {
+    "titulo": "Parroquia Religiosa Central",
+    "descripcion": "Centro religioso para su visita especialmente domingos para una mejor experiencia.",
+    "nombre_imagen": "img10.jpeg",
+    "imagen": "",
+    "categoria": 1,
+    "link_maps": "https://maps.app.goo.gl/6vvyPNNhAEkUHK4y5"
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 5,
+  "fields": {
+    "titulo": "Parque Natural de Bosencheve",
+    "descripcion": "Parque natural donde se puede apreciar una diversa variedad de elementos naturales atractivos para una visita especial. ",
+    "nombre_imagen": "img11.jpeg",
+    "imagen": "",
+    "categoria": 1,
+    "link_maps": "https://maps.app.goo.gl/GNCBiEYYzSfLGmwy9"
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 6,
+  "fields": {
+    "titulo": "La Peña",
+    "descripcion": "Lugar con una vista amplia en cierta altura donde se puede apreciar un lindo paisaje.",
+    "nombre_imagen": "img12.jpeg",
+    "imagen": "",
+    "categoria": 1,
+    "link_maps": "https://maps.app.goo.gl/M3Do6zRKo1nDGKUP7"
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 7,
+  "fields": {
+    "titulo": "Camisa de Nahua",
+    "descripcion": "Prenda artesanal hecha con hilos a mano que conforma un lindo vestido al estilo mazahua.",
+    "nombre_imagen": "img13.jpeg",
+    "imagen": "",
+    "categoria": 4,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 8,
+  "fields": {
+    "titulo": "Rebozo Artesanal",
+    "descripcion": "Accesorio artesanal lindo y atractivo, ideal en epocas frias.",
+    "nombre_imagen": "img14.jpeg",
+    "imagen": "",
+    "categoria": 4,
+    "link_maps": null
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 9,
+  "fields": {
+    "titulo": "Centro de Mesa",
+    "descripcion": "Costura hecha a mano para uso como accesorio decorativo en mesas y/o repisas.",
+    "nombre_imagen": "img15.jpeg",
+    "imagen": "",
+    "categoria": 4,
+    "link_maps": null
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 10,
+  "fields": {
+    "titulo": "Bolso Artesanal",
+    "descripcion": "Accesorio atractivo ideal para paseos y moda al estilo artesanal y mazahua.",
+    "nombre_imagen": "img16.jpeg",
+    "imagen": "",
+    "categoria": 4,
+    "link_maps": null
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 11,
+  "fields": {
+    "titulo": "Mantel Mazahua",
+    "descripcion": "Artesanía decorativa exclusivamente en mesas para su visualización atractiva y causar un buena impresion.",
+    "nombre_imagen": "img17.jpeg",
+    "imagen": "",
+    "categoria": 4,
+    "link_maps": null
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 12,
+  "fields": {
+    "titulo": "Faja Artesanal",
+    "descripcion": "Accesorio artesanal lindo y atractivo, ideal para paseos.",
+    "nombre_imagen": "img18.jpeg",
+    "imagen": "",
+    "categoria": 4,
+    "link_maps": null
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 13,
+  "fields": {
+    "titulo": "Tamales de Olla",
+    "descripcion": "Ricos tamales hechos a mano y de diferentes sabores e ingredientes, curiosidad ven a probar uno artesanal en villa de allende.",
+    "nombre_imagen": "img19.jpeg",
+    "imagen": "",
+    "categoria": 5,
+    "link_maps": null
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 14,
+  "fields": {
+    "titulo": "Pulque Artesanal",
+    "descripcion": "Bebida natural hecha apartir de una fermentacion y de la forma mas natural sin nada artificial.",
+    "nombre_imagen": "img20.jpeg",
+    "imagen": "",
+    "categoria": 5,
+    "link_maps": null
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 15,
+  "fields": {
+    "titulo": "Tortillas hechas a mano",
+    "descripcion": "Gran acompañante para comidas de platos fuertes hecho a base de maíz y a mano",
+    "nombre_imagen": "img25.jpeg",
+    "imagen": "",
+    "categoria": 5,
+    "link_maps": null
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 16,
+  "fields": {
+    "titulo": "Dulce de Calabaza",
+    "descripcion": "Postre artesanal delicioso ideal para acompañar después de comidas.",
+    "nombre_imagen": "img26.jpeg",
+    "imagen": "",
+    "categoria": 5,
+    "link_maps": null
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 17,
+  "fields": {
+    "titulo": "Pinole",
+    "descripcion": "Semipostre artesanal hecho a base de maíz negro donde se puede obtener otros platillos en base al pinole",
+    "nombre_imagen": "img27.jpeg",
+    "imagen": "",
+    "categoria": 5,
+    "link_maps": null
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 18,
+  "fields": {
+    "titulo": "Mole Rojo Artesanal",
+    "descripcion": "Plato fuerte, gran platillo artesanal de sabores naturales.",
+    "nombre_imagen": "img28.jpeg",
+    "imagen": "",
+    "categoria": 5,
+    "link_maps": null
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 19,
+  "fields": {
+    "titulo": "La Charca",
+    "descripcion": "Atractivo lugar acuático ideal para un domingo de paseo con lugares para incluso cocinar.",
+    "nombre_imagen": "img31.jpeg",
+    "imagen": "",
+    "categoria": 1,
+    "link_maps": "https://maps.app.goo.gl/CnfCQzDKDAVJiscN8"
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 20,
+  "fields": {
+    "titulo": "El Edén de la Joya",
+    "descripcion": "Atractivo lugar con un paisaje hermoso para pasar momentos familiares.",
+    "nombre_imagen": "img32.jpeg",
+    "imagen": "",
+    "categoria": 1,
+    "link_maps": "https://maps.app.goo.gl/fReX2uWi7y8UMvJf8"
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 21,
+  "fields": {
+    "titulo": "Tiras de Tela con Bordados Mazahuas",
+    "descripcion": "Accesorio artesanal lindo y atractivo, que se puede usar como accesorio en las manos.",
+    "nombre_imagen": "img33.jpeg",
+    "imagen": "",
+    "categoria": 4,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 22,
+  "fields": {
+    "titulo": "Bordado en Tela a mano",
+    "descripcion": "Diseño decorativo para superficies o para exhibición atractiva.",
+    "nombre_imagen": "img34.jpeg",
+    "imagen": "",
+    "categoria": 4,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 23,
+  "fields": {
+    "titulo": "Muñecos de trapo",
+    "descripcion": "Juguetes mazahuas para entretenimiento infantil.",
+    "nombre_imagen": "img35.jpeg",
+    "imagen": "",
+    "categoria": 4,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 24,
+  "fields": {
+    "titulo": "Carteras de Tela Bordadas",
+    "descripcion": "Accesorio de uso diario atractivos para guardar el dinero.",
+    "nombre_imagen": "img36.jpeg",
+    "imagen": "",
+    "categoria": 4,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 25,
+  "fields": {
+    "titulo": "Tamales de Hoja de Platano",
+    "descripcion": "Rico postre hecho a mano envuelto en hojas de tamal para un mejor sabor",
+    "nombre_imagen": "img37.jpeg",
+    "imagen": "",
+    "categoria": 5,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 26,
+  "fields": {
+    "titulo": "Tacos de Barbacoa",
+    "descripcion": "Ricos tacos de carne de borrego ideal para su consumo mañanero y artesanales.",
+    "nombre_imagen": "img39.jpeg",
+    "imagen": "",
+    "categoria": 5,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 27,
+  "fields": {
+    "titulo": "Tortitas de Flor de Calabaza",
+    "descripcion": "Tortitas hechas a base de ingredientes naturales como lo es la flor de calabaza",
+    "nombre_imagen": "img40.jpeg",
+    "imagen": "",
+    "categoria": 5,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 28,
+  "fields": {
+    "titulo": "Charales con Nopales en Salsa Verde",
+    "descripcion": "Platillo mazahua hecho a base de ingredientes naturales como el charal y el nopal.",
+    "nombre_imagen": "img41.jpeg",
+    "imagen": "",
+    "categoria": 5,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 29,
+  "fields": {
+    "titulo": "Mirador de Santa Teresa",
+    "descripcion": "Linda vista de un paisaje en atardecer desde una gran altura.",
+    "nombre_imagen": "img42.jpeg",
+    "imagen": "",
+    "categoria": 1,
+    "link_maps": "https://maps.app.goo.gl/7qYhU3TtE76VSmWt9"
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 30,
+  "fields": {
+    "titulo": "Sublime Valley Resort",
+    "descripcion": "Sitio turistico atractivo que cuenta con un campo de golf y hotel ideal para unas vacaciones en familia.",
+    "nombre_imagen": "img43.jpeg",
+    "imagen": "",
+    "categoria": 1,
+    "link_maps": "https://maps.app.goo.gl/2Dm6FyWFWatkHhCU9"
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 31,
+  "fields": {
+    "titulo": "Feria de la Barbacoa",
+    "descripcion": "Lindo festival donde se hace una demostracion de la mejor barbacoa de todas",
+    "nombre_imagen": "img44.jpeg",
+    "imagen": "",
+    "categoria": 7,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 32,
+  "fields": {
+    "titulo": "Dia de Muertos",
+    "descripcion": "Festividad alegre donde se celebran los dias de los difuntos mediante una caracterizacion de muertos.",
+    "nombre_imagen": "img45.jpeg",
+    "imagen": "",
+    "categoria": 7,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.imagen",
+  "pk": 33,
+  "fields": {
+    "titulo": "Naviadad",
+    "descripcion": "Linda epoca de fin de año para celebrar todos juntos.",
+    "nombre_imagen": "img46.jpeg",
+    "imagen": "",
+    "categoria": 7,
+    "link_maps": ""
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 18,
+  "fields": {
+    "nombre": "img50.jpeg",
+    "categoria": 1,
+    "imagen_principal": 30,
+    "imagen": "",
+    "nombre_imagen": "img50.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 19,
+  "fields": {
+    "nombre": "img51.jpeg",
+    "categoria": 1,
+    "imagen_principal": 30,
+    "imagen": "",
+    "nombre_imagen": "img51.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 20,
+  "fields": {
+    "nombre": "img52.jpeg",
+    "categoria": 1,
+    "imagen_principal": 30,
+    "imagen": "",
+    "nombre_imagen": "img52.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 21,
+  "fields": {
+    "nombre": "img53.jpeg",
+    "categoria": 1,
+    "imagen_principal": 30,
+    "imagen": "",
+    "nombre_imagen": "img53.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 22,
+  "fields": {
+    "nombre": "img54.jpeg",
+    "categoria": 1,
+    "imagen_principal": 2,
+    "imagen": "",
+    "nombre_imagen": "img54.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 23,
+  "fields": {
+    "nombre": "img55.jpeg",
+    "categoria": 1,
+    "imagen_principal": 2,
+    "imagen": "",
+    "nombre_imagen": "img55.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 24,
+  "fields": {
+    "nombre": "img56.jpeg",
+    "categoria": 1,
+    "imagen_principal": 2,
+    "imagen": "",
+    "nombre_imagen": "img56.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 25,
+  "fields": {
+    "nombre": "img57.jpeg",
+    "categoria": 1,
+    "imagen_principal": 2,
+    "imagen": "",
+    "nombre_imagen": "img57.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 26,
+  "fields": {
+    "nombre": "img58.jpeg",
+    "categoria": 1,
+    "imagen_principal": 1,
+    "imagen": "",
+    "nombre_imagen": "img58.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 27,
+  "fields": {
+    "nombre": "img59.jpeg",
+    "categoria": 1,
+    "imagen_principal": 1,
+    "imagen": "",
+    "nombre_imagen": "img59.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 28,
+  "fields": {
+    "nombre": "img60.jpeg",
+    "categoria": 1,
+    "imagen_principal": 1,
+    "imagen": "",
+    "nombre_imagen": "img60.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 29,
+  "fields": {
+    "nombre": "img61.jpeg",
+    "categoria": 1,
+    "imagen_principal": 1,
+    "imagen": "",
+    "nombre_imagen": "img61.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 30,
+  "fields": {
+    "nombre": "img62.jpeg",
+    "categoria": 1,
+    "imagen_principal": 1,
+    "imagen": "",
+    "nombre_imagen": "img62.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 31,
+  "fields": {
+    "nombre": "img63.jpeg",
+    "categoria": 1,
+    "imagen_principal": 1,
+    "imagen": "",
+    "nombre_imagen": "img63.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 32,
+  "fields": {
+    "nombre": "img64.jpeg",
+    "categoria": 1,
+    "imagen_principal": 1,
+    "imagen": "",
+    "nombre_imagen": "img64.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 33,
+  "fields": {
+    "nombre": "img65.jpeg",
+    "categoria": 1,
+    "imagen_principal": 1,
+    "imagen": "",
+    "nombre_imagen": "img65.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 34,
+  "fields": {
+    "nombre": "img8.jpeg",
+    "categoria": 1,
+    "imagen_principal": 3,
+    "imagen": "",
+    "nombre_imagen": "img8.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 35,
+  "fields": {
+    "nombre": "img66.jpeg",
+    "categoria": 1,
+    "imagen_principal": 3,
+    "imagen": "",
+    "nombre_imagen": "img66.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 36,
+  "fields": {
+    "nombre": "img67.jpeg",
+    "categoria": 1,
+    "imagen_principal": 3,
+    "imagen": "",
+    "nombre_imagen": "img67.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 37,
+  "fields": {
+    "nombre": "img68.jpeg",
+    "categoria": 1,
+    "imagen_principal": 3,
+    "imagen": "",
+    "nombre_imagen": "img68.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 38,
+  "fields": {
+    "nombre": "img69.jpeg",
+    "categoria": 1,
+    "imagen_principal": 4,
+    "imagen": "",
+    "nombre_imagen": "img69.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 39,
+  "fields": {
+    "nombre": "img70.jpeg",
+    "categoria": 1,
+    "imagen_principal": 4,
+    "imagen": "",
+    "nombre_imagen": "img70.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 40,
+  "fields": {
+    "nombre": "img71.jpeg",
+    "categoria": 1,
+    "imagen_principal": 4,
+    "imagen": "",
+    "nombre_imagen": "img71.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 41,
+  "fields": {
+    "nombre": "img72.jpeg",
+    "categoria": 1,
+    "imagen_principal": 4,
+    "imagen": "",
+    "nombre_imagen": "img72.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 42,
+  "fields": {
+    "nombre": "img73.jpeg",
+    "categoria": 1,
+    "imagen_principal": 4,
+    "imagen": "",
+    "nombre_imagen": "img73.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 43,
+  "fields": {
+    "nombre": "img74.jpeg",
+    "categoria": 1,
+    "imagen_principal": 6,
+    "imagen": "",
+    "nombre_imagen": "img74.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 44,
+  "fields": {
+    "nombre": "img75.jpeg",
+    "categoria": 1,
+    "imagen_principal": 6,
+    "imagen": "",
+    "nombre_imagen": "img75.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 45,
+  "fields": {
+    "nombre": "img76.jpeg",
+    "categoria": 1,
+    "imagen_principal": 6,
+    "imagen": "",
+    "nombre_imagen": "img76.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 46,
+  "fields": {
+    "nombre": "img77.jpeg",
+    "categoria": 1,
+    "imagen_principal": 6,
+    "imagen": "",
+    "nombre_imagen": "img77.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 47,
+  "fields": {
+    "nombre": "img78.jpeg",
+    "categoria": 1,
+    "imagen_principal": 6,
+    "imagen": "",
+    "nombre_imagen": "img78.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 48,
+  "fields": {
+    "nombre": "img79.jpeg",
+    "categoria": 1,
+    "imagen_principal": 19,
+    "imagen": "",
+    "nombre_imagen": "img79.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 49,
+  "fields": {
+    "nombre": "img80.jpeg",
+    "categoria": 1,
+    "imagen_principal": 19,
+    "imagen": "",
+    "nombre_imagen": "img80.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 50,
+  "fields": {
+    "nombre": "img81.jpeg",
+    "categoria": 1,
+    "imagen_principal": 19,
+    "imagen": "",
+    "nombre_imagen": "img81.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 51,
+  "fields": {
+    "nombre": "img82.jpeg",
+    "categoria": 1,
+    "imagen_principal": 19,
+    "imagen": "",
+    "nombre_imagen": "img82.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 52,
+  "fields": {
+    "nombre": "img83.jpeg",
+    "categoria": 1,
+    "imagen_principal": 19,
+    "imagen": "",
+    "nombre_imagen": "img83.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 53,
+  "fields": {
+    "nombre": "img84.jpeg",
+    "categoria": 1,
+    "imagen_principal": 20,
+    "imagen": "",
+    "nombre_imagen": "img84.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 54,
+  "fields": {
+    "nombre": "img85.jpeg",
+    "categoria": 1,
+    "imagen_principal": 20,
+    "imagen": "",
+    "nombre_imagen": "img85.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 55,
+  "fields": {
+    "nombre": "img86.jpeg",
+    "categoria": 1,
+    "imagen_principal": 20,
+    "imagen": "",
+    "nombre_imagen": "img86.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 56,
+  "fields": {
+    "nombre": "img87.jpeg",
+    "categoria": 1,
+    "imagen_principal": 20,
+    "imagen": "",
+    "nombre_imagen": "img87.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 57,
+  "fields": {
+    "nombre": "img88.jpeg",
+    "categoria": 1,
+    "imagen_principal": 20,
+    "imagen": "",
+    "nombre_imagen": "img88.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 58,
+  "fields": {
+    "nombre": "img89.jpeg",
+    "categoria": 1,
+    "imagen_principal": 29,
+    "imagen": "",
+    "nombre_imagen": "img89.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 59,
+  "fields": {
+    "nombre": "img90.jpeg",
+    "categoria": 1,
+    "imagen_principal": 29,
+    "imagen": "",
+    "nombre_imagen": "img90.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 60,
+  "fields": {
+    "nombre": "img91.jpeg",
+    "categoria": 1,
+    "imagen_principal": 29,
+    "imagen": "",
+    "nombre_imagen": "img91.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 61,
+  "fields": {
+    "nombre": "img92.jpeg",
+    "categoria": 1,
+    "imagen_principal": 29,
+    "imagen": "",
+    "nombre_imagen": "img92.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 62,
+  "fields": {
+    "nombre": "img93.jpeg",
+    "categoria": 5,
+    "imagen_principal": 13,
+    "imagen": "",
+    "nombre_imagen": "img93.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 63,
+  "fields": {
+    "nombre": "img94.jpeg",
+    "categoria": 5,
+    "imagen_principal": 13,
+    "imagen": "",
+    "nombre_imagen": "img94.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 64,
+  "fields": {
+    "nombre": "img95.jpeg",
+    "categoria": 5,
+    "imagen_principal": 13,
+    "imagen": "",
+    "nombre_imagen": "img95.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 65,
+  "fields": {
+    "nombre": "img96.jpeg",
+    "categoria": 5,
+    "imagen_principal": 14,
+    "imagen": "",
+    "nombre_imagen": "img96.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 66,
+  "fields": {
+    "nombre": "img97.jpeg",
+    "categoria": 5,
+    "imagen_principal": 14,
+    "imagen": "",
+    "nombre_imagen": "img97.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 67,
+  "fields": {
+    "nombre": "img98.jpeg",
+    "categoria": 5,
+    "imagen_principal": 14,
+    "imagen": "",
+    "nombre_imagen": "img98.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 68,
+  "fields": {
+    "nombre": "img99.jpeg",
+    "categoria": 5,
+    "imagen_principal": 15,
+    "imagen": "",
+    "nombre_imagen": "img99.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 69,
+  "fields": {
+    "nombre": "img100.jpeg",
+    "categoria": 5,
+    "imagen_principal": 15,
+    "imagen": "",
+    "nombre_imagen": "img100.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 70,
+  "fields": {
+    "nombre": "img101.jpeg",
+    "categoria": 5,
+    "imagen_principal": 15,
+    "imagen": "",
+    "nombre_imagen": "img101.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 71,
+  "fields": {
+    "nombre": "img102.jpeg",
+    "categoria": 5,
+    "imagen_principal": 16,
+    "imagen": "",
+    "nombre_imagen": "img102.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 72,
+  "fields": {
+    "nombre": "img103.jpeg",
+    "categoria": 5,
+    "imagen_principal": 16,
+    "imagen": "",
+    "nombre_imagen": "img103.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 73,
+  "fields": {
+    "nombre": "img104.jpeg",
+    "categoria": 5,
+    "imagen_principal": 16,
+    "imagen": "",
+    "nombre_imagen": "img104.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 74,
+  "fields": {
+    "nombre": "img105.jpeg",
+    "categoria": 5,
+    "imagen_principal": 17,
+    "imagen": "",
+    "nombre_imagen": "img105.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 75,
+  "fields": {
+    "nombre": "img106.jpeg",
+    "categoria": 5,
+    "imagen_principal": 17,
+    "imagen": "",
+    "nombre_imagen": "img106.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 76,
+  "fields": {
+    "nombre": "img107.jpeg",
+    "categoria": 5,
+    "imagen_principal": 17,
+    "imagen": "",
+    "nombre_imagen": "img107.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 77,
+  "fields": {
+    "nombre": "img108.jpeg",
+    "categoria": 5,
+    "imagen_principal": 18,
+    "imagen": "",
+    "nombre_imagen": "img108.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 78,
+  "fields": {
+    "nombre": "img109.jpeg",
+    "categoria": 5,
+    "imagen_principal": 18,
+    "imagen": "",
+    "nombre_imagen": "img109.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 79,
+  "fields": {
+    "nombre": "img110.jpeg",
+    "categoria": 5,
+    "imagen_principal": 18,
+    "imagen": "",
+    "nombre_imagen": "img110.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 80,
+  "fields": {
+    "nombre": "img111.jpeg",
+    "categoria": 5,
+    "imagen_principal": 26,
+    "imagen": "",
+    "nombre_imagen": "img111.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 81,
+  "fields": {
+    "nombre": "img112.jpeg",
+    "categoria": 5,
+    "imagen_principal": 26,
+    "imagen": "",
+    "nombre_imagen": "img112.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 82,
+  "fields": {
+    "nombre": "img113.jpeg",
+    "categoria": 5,
+    "imagen_principal": 26,
+    "imagen": "",
+    "nombre_imagen": "img113.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 83,
+  "fields": {
+    "nombre": "img115.jpeg",
+    "categoria": 5,
+    "imagen_principal": 27,
+    "imagen": "",
+    "nombre_imagen": "img115.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 84,
+  "fields": {
+    "nombre": "img116.jpeg",
+    "categoria": 5,
+    "imagen_principal": 27,
+    "imagen": "",
+    "nombre_imagen": "img116.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 85,
+  "fields": {
+    "nombre": "img117.jpeg",
+    "categoria": 5,
+    "imagen_principal": 27,
+    "imagen": "",
+    "nombre_imagen": "img117.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 86,
+  "fields": {
+    "nombre": "img118.jpeg",
+    "categoria": 5,
+    "imagen_principal": 28,
+    "imagen": "",
+    "nombre_imagen": "img118.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 87,
+  "fields": {
+    "nombre": "img119.jpeg",
+    "categoria": 5,
+    "imagen_principal": 28,
+    "imagen": "",
+    "nombre_imagen": "img119.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 88,
+  "fields": {
+    "nombre": "img121.jpeg",
+    "categoria": 5,
+    "imagen_principal": 28,
+    "imagen": "",
+    "nombre_imagen": "img121.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 89,
+  "fields": {
+    "nombre": "img122.jpeg",
+    "categoria": 5,
+    "imagen_principal": 25,
+    "imagen": "",
+    "nombre_imagen": "img122.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 90,
+  "fields": {
+    "nombre": "img123.jpeg",
+    "categoria": 5,
+    "imagen_principal": 25,
+    "imagen": "",
+    "nombre_imagen": "img123.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 91,
+  "fields": {
+    "nombre": "img124.jpeg",
+    "categoria": 5,
+    "imagen_principal": 25,
+    "imagen": "",
+    "nombre_imagen": "img124.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 92,
+  "fields": {
+    "nombre": "img137.jpeg",
+    "categoria": 4,
+    "imagen_principal": 8,
+    "imagen": "",
+    "nombre_imagen": "img137.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 93,
+  "fields": {
+    "nombre": "img138.jpeg",
+    "categoria": 4,
+    "imagen_principal": 8,
+    "imagen": "",
+    "nombre_imagen": "img138.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 94,
+  "fields": {
+    "nombre": "img138.jpeg",
+    "categoria": 4,
+    "imagen_principal": 9,
+    "imagen": "",
+    "nombre_imagen": "img138.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 95,
+  "fields": {
+    "nombre": "img159.jpeg",
+    "categoria": 4,
+    "imagen_principal": 9,
+    "imagen": "",
+    "nombre_imagen": "img159.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 96,
+  "fields": {
+    "nombre": "img160.jpeg",
+    "categoria": 4,
+    "imagen_principal": 9,
+    "imagen": "",
+    "nombre_imagen": "img160.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 97,
+  "fields": {
+    "nombre": "img134.jpeg",
+    "categoria": 4,
+    "imagen_principal": 10,
+    "imagen": "",
+    "nombre_imagen": "img134.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 98,
+  "fields": {
+    "nombre": "img135.jpeg",
+    "categoria": 4,
+    "imagen_principal": 10,
+    "imagen": "",
+    "nombre_imagen": "img135.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 99,
+  "fields": {
+    "nombre": "img136.jpeg",
+    "categoria": 4,
+    "imagen_principal": 10,
+    "imagen": "",
+    "nombre_imagen": "img136.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 100,
+  "fields": {
+    "nombre": "img140.jpeg",
+    "categoria": 4,
+    "imagen_principal": 11,
+    "imagen": "",
+    "nombre_imagen": "img140.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 101,
+  "fields": {
+    "nombre": "img157.jpeg",
+    "categoria": 4,
+    "imagen_principal": 11,
+    "imagen": "",
+    "nombre_imagen": "img157.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 102,
+  "fields": {
+    "nombre": "img33.jpeg",
+    "categoria": 4,
+    "imagen_principal": 21,
+    "imagen": "",
+    "nombre_imagen": "img33.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 103,
+  "fields": {
+    "nombre": "img150.jpeg",
+    "categoria": 4,
+    "imagen_principal": 21,
+    "imagen": "",
+    "nombre_imagen": "img150.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 104,
+  "fields": {
+    "nombre": "img151.jpeg",
+    "categoria": 4,
+    "imagen_principal": 21,
+    "imagen": "",
+    "nombre_imagen": "img151.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 105,
+  "fields": {
+    "nombre": "img153.jpeg",
+    "categoria": 4,
+    "imagen_principal": 12,
+    "imagen": "",
+    "nombre_imagen": "img153.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 106,
+  "fields": {
+    "nombre": "img154.jpeg",
+    "categoria": 4,
+    "imagen_principal": 12,
+    "imagen": "",
+    "nombre_imagen": "img154.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 107,
+  "fields": {
+    "nombre": "img155.jpeg",
+    "categoria": 4,
+    "imagen_principal": 12,
+    "imagen": "",
+    "nombre_imagen": "img155.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 108,
+  "fields": {
+    "nombre": "img156.jpeg",
+    "categoria": 4,
+    "imagen_principal": 12,
+    "imagen": "",
+    "nombre_imagen": "img156.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 109,
+  "fields": {
+    "nombre": "img133.jpeg",
+    "categoria": 4,
+    "imagen_principal": 22,
+    "imagen": "",
+    "nombre_imagen": "img133.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 110,
+  "fields": {
+    "nombre": "img146.jpeg",
+    "categoria": 4,
+    "imagen_principal": 22,
+    "imagen": "",
+    "nombre_imagen": "img146.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 111,
+  "fields": {
+    "nombre": "img159.jpeg",
+    "categoria": 4,
+    "imagen_principal": 22,
+    "imagen": "",
+    "nombre_imagen": "img159.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 112,
+  "fields": {
+    "nombre": "img4.jpeg",
+    "categoria": 4,
+    "imagen_principal": 23,
+    "imagen": "",
+    "nombre_imagen": "img4.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 113,
+  "fields": {
+    "nombre": "img141.jpeg",
+    "categoria": 4,
+    "imagen_principal": 23,
+    "imagen": "",
+    "nombre_imagen": "img141.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 114,
+  "fields": {
+    "nombre": "img142.jpeg",
+    "categoria": 4,
+    "imagen_principal": 23,
+    "imagen": "",
+    "nombre_imagen": "img142.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 115,
+  "fields": {
+    "nombre": "img143.jpeg",
+    "categoria": 4,
+    "imagen_principal": 23,
+    "imagen": "",
+    "nombre_imagen": "img143.jpeg"
+  }
+},
+{
+  "model": "visitantes.galeria",
+  "pk": 116,
+  "fields": {
+    "nombre": "img144.jpeg",
+    "categoria": 4,
+    "imagen_principal": 23,
+    "imagen": "",
+    "nombre_imagen": "img144.jpeg"
+  }
+}
+]
