@@ -60,7 +60,7 @@
   "pk": 3,
   "fields": {
     "titulo": "Valle Escondido (Disney2)",
-    "descripcion": "Estructura atractiva de un castillo que se puede ver a simple vista ideal para su visualización turística",
+    "descripcion": "Estructura atractiva de un castillo que se puede ver a simple vista ideal para su visualizaciÃ³n turÃ­stica",
     "nombre_imagen": "img8.jpeg",
     "imagen": "",
     "categoria": 1,
@@ -95,7 +95,7 @@
   "model": "visitantes.imagen",
   "pk": 6,
   "fields": {
-    "titulo": "La Peña",
+    "titulo": "La PeÃ±a",
     "descripcion": "Lugar con una vista amplia en cierta altura donde se puede apreciar un lindo paisaje.",
     "nombre_imagen": "img12.jpeg",
     "imagen": "",
@@ -156,7 +156,7 @@
   "pk": 11,
   "fields": {
     "titulo": "Mantel Mazahua",
-    "descripcion": "Artesanía decorativa exclusivamente en mesas para su visualización atractiva y causar un buena impresion.",
+    "descripcion": "ArtesanÃ­a decorativa exclusivamente en mesas para su visualizaciÃ³n atractiva y causar un buena impresion.",
     "nombre_imagen": "img17.jpeg",
     "imagen": "",
     "categoria": 4,
@@ -204,7 +204,7 @@
   "pk": 15,
   "fields": {
     "titulo": "Tortillas hechas a mano",
-    "descripcion": "Gran acompañante para comidas de platos fuertes hecho a base de maíz y a mano",
+    "descripcion": "Gran acompaÃ±ante para comidas de platos fuertes hecho a base de maÃ­z y a mano",
     "nombre_imagen": "img25.jpeg",
     "imagen": "",
     "categoria": 5,
@@ -216,7 +216,7 @@
   "pk": 16,
   "fields": {
     "titulo": "Dulce de Calabaza",
-    "descripcion": "Postre artesanal delicioso ideal para acompañar después de comidas.",
+    "descripcion": "Postre artesanal delicioso ideal para acompaÃ±ar despuÃ©s de comidas.",
     "nombre_imagen": "img26.jpeg",
     "imagen": "",
     "categoria": 5,
@@ -228,7 +228,7 @@
   "pk": 17,
   "fields": {
     "titulo": "Pinole",
-    "descripcion": "Semipostre artesanal hecho a base de maíz negro donde se puede obtener otros platillos en base al pinole",
+    "descripcion": "Semipostre artesanal hecho a base de maÃ­z negro donde se puede obtener otros platillos en base al pinole",
     "nombre_imagen": "img27.jpeg",
     "imagen": "",
     "categoria": 5,
@@ -252,7 +252,7 @@
   "pk": 19,
   "fields": {
     "titulo": "La Charca",
-    "descripcion": "Atractivo lugar acuático ideal para un domingo de paseo con lugares para incluso cocinar.",
+    "descripcion": "Atractivo lugar acuÃ¡tico ideal para un domingo de paseo con lugares para incluso cocinar.",
     "nombre_imagen": "img31.jpeg",
     "imagen": "",
     "categoria": 1,
@@ -263,7 +263,7 @@
   "model": "visitantes.imagen",
   "pk": 20,
   "fields": {
-    "titulo": "El Edén de la Joya",
+    "titulo": "El EdÃ©n de la Joya",
     "descripcion": "Atractivo lugar con un paisaje hermoso para pasar momentos familiares.",
     "nombre_imagen": "img32.jpeg",
     "imagen": "",
@@ -288,7 +288,7 @@
   "pk": 22,
   "fields": {
     "titulo": "Bordado en Tela a mano",
-    "descripcion": "Diseño decorativo para superficies o para exhibición atractiva.",
+    "descripcion": "DiseÃ±o decorativo para superficies o para exhibiciÃ³n atractiva.",
     "nombre_imagen": "img34.jpeg",
     "imagen": "",
     "categoria": 4,
@@ -299,7 +299,7 @@
   "model": "visitantes.imagen",
   "pk": 23,
   "fields": {
-    "titulo": "Muñecos de trapo",
+    "titulo": "MuÃ±ecos de trapo",
     "descripcion": "Juguetes mazahuas para entretenimiento infantil.",
     "nombre_imagen": "img35.jpeg",
     "imagen": "",
@@ -336,7 +336,7 @@
   "pk": 26,
   "fields": {
     "titulo": "Tacos de Barbacoa",
-    "descripcion": "Ricos tacos de carne de borrego ideal para su consumo mañanero y artesanales.",
+    "descripcion": "Ricos tacos de carne de borrego ideal para su consumo maÃ±anero y artesanales.",
     "nombre_imagen": "img39.jpeg",
     "imagen": "",
     "categoria": 5,
@@ -420,7 +420,7 @@
   "pk": 33,
   "fields": {
     "titulo": "Naviadad",
-    "descripcion": "Linda epoca de fin de año para celebrar todos juntos.",
+    "descripcion": "Linda epoca de fin de aÃ±o para celebrar todos juntos.",
     "nombre_imagen": "img46.jpeg",
     "imagen": "",
     "categoria": 7,
