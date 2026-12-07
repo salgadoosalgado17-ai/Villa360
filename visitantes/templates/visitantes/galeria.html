@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'visitantes/CSS/galeria.css' %}?v=3">
+<title>Galería - {{ lugar.titulo }}</title>
+
+<style>
+/* ===== ENCABEZADO QUE SE ESCONDE AL BAJAR ===== */
+.menu-top{
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+.menu-top.oculto{
+  transform: translateY(-110%);
+}
+
+/* ===== FONDO NUEVO - TU IMAGEN img164.jpeg - FORZADO PARA QUE SI SE VEA ===== */
+body{
+  background-image: url('/static/visitantes/img/img164.jpeg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  background-color: #fff7e8 !important;
+}
+/* Tarjeta más blanca para que se lea y un poco más grande */
+.inicio-box{
+  max-width: 600px !important;
+  background: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(255,255,255,0.65)) !important;
+  border-width: 14px !important;
+}
+/* ===== LETRAS QUE SI SE VEN ===== */
+.inicio-box h1{ color:#4A2C00 !important; text-shadow:1px 1px 0px white !important; }
+.inicio-box p{ color:#333 !important; }
+.categoria{ color:#0B5A7A !important; }
+</style>
+
+</head>
+<body>
+
+<!-- ===== ENCABEZADO SUPERIOR - UNICO, IGUAL QUE EN INICIO ===== -->
+<header class="menu-top">
+  <a href="/inicio/" class="menu-logo navegable">CULTURA MAZAHUA</a>
+  <nav class="menu-links">
+    <a href="/inicio/" class="navegable">INICIO</a>
+    <a href="{% url 'categoria_detalle' categoria.id %}" class="navegable menu-activo">{{ categoria.nombre|upper }}</a>
+    <a href="/multimedia/" class="navegable">MULTIMEDIA</a>
+    <a href="/ayuda/" class="navegable">AYUDA</a>
+  </nav>
+  <a href="{% url 'logout' %}" class="navegable btn-salir-top">Cerrar Sesión</a>
+</header>
+<!-- ===== FIN ENCABEZADO ===== -->
+
+<img src="{% static 'visitantes/img/img132.jpeg' %}" class="lineas-fondo lineas-izq" alt="">
+<img src="{% static 'visitantes/img/img132.jpeg' %}" class="lineas-fondo lineas-der" alt="">
+
+<div class="inicio-box">
+
+<p class="categoria">{{ categoria.nombre|upper }}</p>
+<h1>GALERÍA</h1>
+<p style="color:#4A2C00;font-weight:900;margin-bottom:20px">{{ lugar.titulo|upper }}</p>
+
+{% for foto in fotos %}
+  {% if foto.imagen %}
+    <img src="{{ foto.imagen.url }}" class="foto-galeria" alt="">
+  {% elif foto.nombre_imagen %}
+    <img src="{% static 'visitantes/img/' %}{{ foto.nombre_imagen }}" class="foto-galeria" alt="">
+  {% else %}
+    <img src="{% static 'visitantes/img/img1.jpeg' %}" class="foto-galeria" alt="">
+  {% endif %}
+{% empty %}
+  <p>Aún no hay fotos en la galería de este lugar.</p>
+  <br>
+{% endfor %}
+
+<br>
+<a href="{% url 'lugar_detalle' lugar.id %}" class="btn-nav navegable">← VOLVER AL LUGAR</a>
+<br><br>
+<a href="/inicio/" class="navegable" style="color:#0B5A7A;text-decoration:none;font-weight:900">← VOLVER A INICIO</a>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const items = Array.from(document.querySelectorAll('.navegable, .tarjeta, .btn, .btn-nav, .btn-maps, .btn-galeria, .btn-degradado, button, input'));
+  const visibles = items.filter(el => el.offsetParent !== null && !el.classList.contains('apagado'));
+  if(!visibles.length) return;
+
+  let index = 0;
+  function pintar(){
+    visibles.forEach(el => el.classList.remove('seleccionado'));
+    visibles[index].classList.add('seleccionado');
+    visibles[index].scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+  pintar();
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+      e.preventDefault();
+      index = (index + 1) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      index = (index - 1 + visibles.length) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      visibles[index].click();
+      if(visibles[index].tagName === 'A' && visibles[index].href){
+        window.location.href = visibles[index].href;
+      }
+    }
+  });
+
+  visibles.forEach((el, i) => {
+    el.addEventListener('mouseenter', () => { index = i; pintar(); });
+    el.addEventListener('click', () => { index = i; pintar(); });
+  });
+});
+</script>
+
+<script>
+let ultimaPos = window.scrollY;
+const header = document.querySelector('.menu-top');
+window.addEventListener('scroll', function(){
+  let posActual = window.scrollY;
+  if(posActual > ultimaPos && posActual > 80){
+    header.classList.add('oculto');
+  } else if(posActual < ultimaPos){
+    header.classList.remove('oculto');
+  }
+  ultimaPos = posActual;
+});
+</script>
+
+</body>
+</html>

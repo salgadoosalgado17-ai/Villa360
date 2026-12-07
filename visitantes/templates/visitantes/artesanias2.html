@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'visitantes/CSS/artesanias2.css' %}">
+<title>Lugares Mazahuas</title>
+</head>
+<body>
+
+<div class="wrapper">
+  
+
+  <div class="box">
+    <h1>ARTESANIAS MAZAHUAS</h1>
+
+    <div class="card izq" onclick="verLugar(4)">
+      <div class="img-zoom"><img src="{% static 'visitantes/img/img16.jpeg' %}" alt="Chalmita"></div>
+      <p class="titulo">MORRAL MAZAHUA</p>
+      <p class="desc">Accesorio llamativo hecho en tela especial y con bordados a mano.</p>
+    </div>
+
+    <div class="card der" onclick="verLugar(5)">
+      <div class="img-zoom"><img src="{% static 'visitantes/img/img17.jpeg' %}" alt="Mariposa"></div>
+      <p class="titulo">COBIJA MAZAHUA.</p>
+      <p class="desc">Producto del hogar con estilo bordado a mano.</p>
+    </div>
+
+    <div class="card izq" onclick="verLugar(6)">
+      <div class="img-zoom"><img src="{% static 'visitantes/img/img18.jpeg' %}" alt="Valle"></div>
+      <p class="titulo">FAJA/CEÑIDOR</p>
+      <p class="desc">Forma de vestimenta tradicional ayuda a conservar la identidad mazahua.</p>
+    </div>
+
+    <!-- BOTON ATRAS - DENTRO DEL BOX -->
+    <a href="{% url 'artesanias' %}" class="btn btn-atras">ATRAS</a>
+  </div>
+</div>
+
+<script>
+function verLugar(id){ window.location.href = '/detalle-lugar/?lugar=' + id; }
+</script>
+</body>
+</html>

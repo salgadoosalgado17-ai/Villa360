@@ -1,0 +1,456 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimedia - Cultura Mazahua</title>
+    <style>
+        *{box-sizing:border-box}
+        body{
+          margin:0;
+          min-height: 100vh;
+          display:flex;
+          flex-direction:column;
+          align-items:stretch;
+          /* Fondo tipo manta / grecas mazahuas */
+          background-image: url("{% static 'visitantes/img/img161.jpeg' %}");
+          background-size: cover;
+          background-position: center;
+          background-attachment: fixed;
+          background-repeat: no-repeat;
+          background-color: #EFE0C2;
+          font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+          color: #3E2723;
+        }
+
+        center{
+          display:block;
+          max-width:1100px;
+          margin:22px auto;
+          padding:24px 22px;
+          width:90%;
+          background: rgba(244, 229, 198, 0.92);
+          backdrop-filter: blur(12px);
+          border: 14px solid transparent;
+          border-image-source: url("{% static 'visitantes/img/img1.jpeg' %}");
+          border-image-slice: 30;
+          border-image-repeat: round;
+          box-shadow: 0 12px 30px rgba(62, 39, 35, 0.35);
+        }
+
+        h1{
+          color:#3E2723;
+          margin:0 0 8px 0;
+          padding:8px 16px;
+          letter-spacing:2px;
+          font-weight:900;
+          text-transform: uppercase;
+          text-shadow: 1px 1px 0px #FFFDF7;
+        }
+        h2{
+          color:#5D4037;
+          margin:0 0 26px 0;
+          font-weight:900;
+          letter-spacing:2px;
+          font-size: 16px;
+          text-transform: uppercase;
+        }
+
+        h3{
+          text-align:left;
+          margin:32px 0 16px 8px;
+          color:#3E2723;
+          border-left:5px solid #8D6E63;
+          padding-left:12px;
+          font-size:1.25rem;
+          font-weight:900;
+          text-transform: uppercase;
+        }
+
+        .fila{
+            display:flex;
+            justify-content:center;
+            align-items: stretch;
+            gap:22px;
+            margin-bottom:24px;
+            flex-wrap: wrap;
+        }
+        .fila figure{
+            margin:0;
+            background: #E6D3B0;
+            border-radius: 16px;
+            padding: 12px 10px 14px 10px;
+            max-width: 310px;
+            flex: 1 1 250px;
+            box-shadow: 0 6px 16px rgba(62, 39, 35, 0.16);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .fila figure:hover{
+            transform: translateY(-5px) scale(1.02);
+            background: #DFC89E;
+            box-shadow: 0 12px 24px rgba(62, 39, 35, 0.28);
+        }
+        .fila img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+            object-position: center;
+            border-radius:12px;
+            border:2px solid #D7C29E;
+            box-shadow:0 4px 10px rgba(0,0,0,.18);
+            display:block;
+        }
+        figcaption{
+            color:#3E2723;
+            background: rgba(255, 253, 247, 0.92);
+            font-weight:800;
+            margin-top:12px;
+            padding: 7px 14px;
+            border-radius: 100px;
+            font-size:13px;
+            line-height: 1.35;
+            text-align:center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .video-card{
+            background: #E6D3B0;
+            border-radius: 16px;
+            padding: 14px 16px;
+            max-width: 520px;
+            margin: 0 auto 24px auto;
+            box-shadow: 0 6px 16px rgba(62, 39, 35, 0.16);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .video-card:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(62, 39, 35, 0.25);
+        }
+        video{
+          width:100%;
+          max-width:480px;
+          border-radius:12px;
+          border:2px solid #D7C29E;
+          background:#2B1D14;
+          display:block;
+          margin:0 auto 10px auto;
+        }
+        .video-label{
+          color:#3E2723;
+          background: rgba(255, 253, 247, 0.92);
+          font-weight:900;
+          padding: 5px 16px;
+          border-radius: 100px;
+          display: inline-block;
+          font-size: 13px;
+        }
+
+        /* BOTONES */
+        .botones{
+          display:flex;
+          justify-content:center;
+          gap:14px;
+          flex-wrap:wrap;
+          margin:34px 0 12px 0;
+        }
+        .btn{
+          border:none;
+          border-radius:100px;
+          padding:10px 22px;
+          font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+          font-weight:900;
+          font-size:12px;
+          letter-spacing:1px;
+          text-transform:uppercase;
+          cursor:pointer;
+          background: rgba(255, 253, 247, 0.92);
+          color:#3E2723;
+          text-decoration:none;
+          display:inline-block;
+          box-shadow:0 4px 12px rgba(62, 39, 35, 0.22);
+          transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .btn:hover{
+          transform: translateY(-2px);
+          background: #FFFDF7;
+        }
+
+/* ===== ENCABEZADO SUPERIOR - ESTILO CAPTURA ===== */
+.menu-top{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:12px 20px 12px 68px;
+  box-sizing:border-box;
+  background:rgba(110, 82, 52, 0.78);
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+  z-index:100;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+.menu-top.oculto{
+  transform: translateY(-110%);
+}
+.menu-logo{
+  color:#FFFDF7;
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:16px;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.menu-links{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.menu-links a{
+  color:#FFFDF7;
+  text-decoration:none;
+  font-weight:900;
+  font-size:12px;
+  letter-spacing:1px;
+  padding:8px 16px;
+  border-radius:100px;
+  background:rgba(255, 253, 247, 0.16);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.menu-links a:hover{
+  background:rgba(255, 253, 247, 0.30);
+}
+.menu-links a.menu-activo{
+  background:#F5D78E;
+  color:#3E2723;
+}
+.btn-salir-top{
+  background:#E53935;
+  color:#fff;
+  padding:8px 16px;
+  border-radius:100px;
+  font-weight:900;
+  font-size:12px;
+  text-decoration:none;
+  white-space:nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* ===== CIRCULO PERFIL - ESQUINA SUPERIOR IZQUIERDA ===== */
+.perfil-circulo{
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 9999;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #F5D78E;
+  color: #3E2723;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 20px;
+  text-decoration: none;
+  border: 2px solid #FFFDF7;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  flex-shrink: 0;
+}
+.perfil-circulo img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== SELECCIONADO CON FLECHAS ===== */
+.navegable{
+  outline:none;
+}
+.navegable.seleccionado{
+  outline:3px solid #F5D78E !important;
+  outline-offset:3px;
+  box-shadow:0 0 0 4px rgba(245, 215, 142, 0.45), 0 10px 25px rgba(62, 39, 35, 0.35) !important;
+  transform:scale(1.02);
+}
+.menu-links a.navegable.seleccionado{
+  background:#F5D78E;
+  color:#3E2723;
+}
+
+@media (max-width: 750px){
+  .menu-top{
+    flex-direction:column;
+    padding:10px;
+    padding-top:60px;
+  }
+  .perfil-circulo{
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .menu-links{
+    gap:6px;
+  }
+  .fila img{
+    width:100%;
+    height:200px;
+  }
+}
+    </style>
+</head>
+<body>
+
+<!-- ===== CIRCULO PERFIL ===== -->
+{% if request.user.is_authenticated %}
+<a href="{% url 'perfil' %}" class="perfil-circulo" title="Mi perfil">
+  {% if request.user.perfil.foto %}
+    <img src="{{ request.user.perfil.foto.url }}" alt="Mi perfil">
+  {% else %}
+    {{ request.user.username|first|upper }}
+  {% endif %}
+</a>
+{% endif %}
+<!-- ===== FIN CIRCULO PERFIL ===== -->
+
+<!-- ===== ENCABEZADO SUPERIOR ===== -->
+<header class="menu-top">
+  <a href="/inicio/" class="menu-logo navegable">CULTURA MAZAHUA</a>
+  <nav class="menu-links">
+    <a href="/inicio/" class="navegable">INICIO</a>
+    <a href="/multimedia/" class="navegable menu-activo">MULTIMEDIA</a>
+    <a href="/ayuda/" class="navegable">AYUDA</a>
+    <a href="/acerca/" class="navegable">ACERCA DE</a>
+  </nav>
+  <a href="{% url 'logout' %}" class="navegable btn-salir-top">Cerrar Sesión</a>
+</header>
+<!-- ===== FIN ENCABEZADO ===== -->
+
+    <center>
+    <h1>MULTIMEDIA</h1>
+    <h2>NUESTRA COMUNIDAD</h2>
+
+    <h3>Imágenes</h3>
+    <div class="fila">
+      <figure>
+        <img src="{% static 'visitantes/img/img22.jpeg' %}" alt="Mapa Geográfico de Villa de Allende">
+        <figcaption>Mapa Geográfico de VILLA DE ALLENDE</figcaption>
+      </figure>
+      <figure>
+        <img src="{% static 'visitantes/img/img23.jpeg' %}" alt="Estatua principal del centro de Villa de Allende">
+        <figcaption>Estatua principal del centro de <br>Villa de Allende personaje referente al municipio<br>IGNACIO ALLENDE</figcaption>
+      </figure>
+      <figure>
+        <img src="{% static 'visitantes/img/img24.jpeg' %}" alt="Ritual Mazahua - Danza de los Viejitos">
+        <figcaption>Ritual Mazahua - Danza de los Viejitos</figcaption>
+      </figure>
+    </div>
+
+    <h3>Videos</h3>
+    <div class="video-card">
+      <video controls width="480">
+          <source src="{% static 'visitantes/img/video1.mp4' %}" type="video/mp4">
+          Tu navegador no soporta el video.
+      </video>
+      <span class="video-label">Video 1</span>
+    </div>
+
+    <div class="video-card">
+      <video controls width="480">
+          <source src="{% static 'visitantes/img/video2.mp4' %}" type="video/mp4">
+          Tu navegador no soporta el video.
+      </video>
+      <span class="video-label">Video 2</span>
+    </div>
+
+    <div class="video-card">
+      <video controls width="480">
+          <source src="{% static 'visitantes/img/video3.mp4' %}" type="video/mp4">
+          Tu navegador no soporta el video.
+      </video>
+      <span class="video-label">Video 3</span>
+    </div>
+
+    <!-- 3 BOTONES FUNCIONALES -->
+    <div class="botones">
+        <a href="/inicio/" class="btn navegable">VOLVER A INICIO</a>
+        <a href="/ayuda/" class="btn navegable">AYUDA</a>
+        <a href="/acerca/" class="btn navegable">ACERCA</a>
+    </div>
+
+</center>
+
+<!-- ===== NAVEGACION CON FLECHAS ===== -->
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const items = Array.from(document.querySelectorAll('.navegable, .tarjeta, .btn, .btn-nav, .btn-maps, .btn-galeria, .btn-degradado, button, input, video'));
+  const visibles = items.filter(el => el.offsetParent !== null && !el.classList.contains('apagado'));
+  if(!visibles.length) return;
+
+  let index = 0;
+  function pintar(){
+    visibles.forEach(el => el.classList.remove('seleccionado'));
+    visibles[index].classList.add('seleccionado');
+    visibles[index].scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+  pintar();
+
+  document.addEventListener('keydown', function(e){
+    if(document.activeElement && document.activeElement.tagName === 'VIDEO'){
+      return;
+    }
+    if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+      e.preventDefault();
+      index = (index + 1) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      index = (index - 1 + visibles.length) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      visibles[index].click();
+      if(visibles[index].tagName === 'A' && visibles[index].href){
+        window.location.href = visibles[index].href;
+      }
+    }
+  });
+
+  visibles.forEach((el, i) => {
+    el.addEventListener('mouseenter', () => { index = i; pintar(); });
+    el.addEventListener('click', () => { index = i; pintar(); });
+  });
+});
+</script>
+<!-- ===== FIN NAVEGACION ===== -->
+
+<!-- ===== ENCABEZADO QUE SE ESCONDE AL BAJAR Y APARECE AL SUBIR ===== -->
+<script>
+let ultimaPos = window.scrollY;
+const header = document.querySelector('.menu-top');
+window.addEventListener('scroll', function(){
+  let posActual = window.scrollY;
+  if(posActual > ultimaPos && posActual > 80){
+    header.classList.add('oculto');
+  } else if(posActual < ultimaPos){
+    header.classList.remove('oculto');
+  }
+  ultimaPos = posActual;
+});
+</script>
+<!-- ===== FIN ENCABEZADO QUE SE ESCONDE ===== -->
+
+</body>
+</html>

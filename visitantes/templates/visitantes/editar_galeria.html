@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'visitantes/CSS/editar_galeria.css' %}">
+<title>Editar Galería</title>
+
+</head>
+<body>
+<div class="box">
+<h1>EDITAR GALERÍA</h1>
+<p style="color:#fff">{{ foto.imagen_principal.titulo }} - {{ foto.nombre }}</p>
+
+{% if foto.imagen %}
+<img src="{{ foto.imagen.url }}" class="foto-actual">
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<label>Categoría</label>
+<select name="categoria">
+{% for cat in categorias %}
+<option value="{{ cat.id }}" {% if cat.id == foto.categoria.id %}selected{% endif %}>{{ cat.nombre }}</option>
+{% endfor %}
+</select>
+
+<label>Lugar (imagen principal)</label>
+<select name="imagen_principal">
+{% for img in imagenes %}
+<option value="{{ img.id }}" {% if img.id == foto.imagen_principal.id %}selected{% endif %}>{{ img.categoria }} - {{ img.titulo }}</option>
+{% endfor %}
+</select>
+
+<label>Nombre de la foto</label>
+<input type="text" name="nombre" value="{{ foto.nombre }}" required>
+
+<label>Cambiar foto (si no eliges nada, se queda la misma)</label>
+<input type="file" name="imagen" accept="image/*">
+
+<br><br>
+<button type="submit">GUARDAR CAMBIOS</button>
+</form>
+<br>
+<a href="{% url 'panel_admin' %}">← VOLVER AL PANEL</a>
+</div>
+</body>
+</html>

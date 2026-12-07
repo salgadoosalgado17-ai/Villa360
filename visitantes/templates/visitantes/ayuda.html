@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AYUDA</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background:radial-gradient(ellipse at bottom, #6a6a7a 0%, #2a2a32 100%);font-family:sans-serif}
+.ayuda-box{width:70%;max-width:320px;background:linear-gradient(135deg, rgba(200,200,200,0.35), rgba(150,150,150,0.25), rgba(180,180,180,0.32));backdrop-filter:blur(18px);border:18px solid transparent;border-image-source: url("{% static 'visitantes/img/img1.jpeg' %}");border-image-slice: 30;border-image-repeat: round;border-radius:18px;padding:25px 20px;text-align:center;margin-top:30px}
+button{border:none;border-radius:100px;padding:9px 28px;font-weight:900;background:linear-gradient(90deg, #FF7A8A, #FF8EC7);color:white;box-shadow:0 4px 12px rgba(255,122,138,0.4);cursor:pointer}
+
+/* ===== ENCABEZADO SUPERIOR - UNICO ===== */
+.menu-top{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:12px 20px;
+  box-sizing:border-box;
+  background:rgba(0,0,0,0.35);
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+  z-index:100;
+  /* ESTO ES LO QUE LO HACE ESCONDERSE */
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+.menu-top.oculto{
+  transform: translateY(-110%);
+}
+.menu-logo{
+  color:#FFDF8A;
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:16px;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.menu-links{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.menu-links a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:900;
+  font-size:12px;
+  letter-spacing:1px;
+  padding:8px 14px;
+  border-radius:100px;
+  background:rgba(255,255,255,0.12);
+}
+.menu-links a.menu-activo{
+  background:#FFDF8A;
+  color:#333;
+}
+.btn-salir-top{
+  background:#e74c3c;
+  color:#fff;
+  padding:7px 14px;
+  border-radius:100px;
+  font-weight:900;
+  font-size:12px;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+/* ===== SELECCIONADO CON FLECHAS - NUEVO ===== */
+.navegable{
+  outline:none;
+}
+.navegable.seleccionado{
+  outline:3px solid #FFDF8A !important;
+  outline-offset:3px;
+  box-shadow:0 0 0 4px rgba(255,223,138,0.5), 0 10px 25px rgba(0,0,0,0.5) !important;
+  transform:scale(1.03);
+}
+.menu-links a.navegable.seleccionado{
+  background:#FFDF8A;
+  color:#333;
+}
+
+@media (max-width: 650px){
+  .menu-top{
+    flex-direction:column;
+    padding:10px;
+  }
+  .menu-links{
+    gap:6px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== CIRCULO PERFIL ===== -->
+{% if request.user.is_authenticated %}
+<a href="{% url 'perfil' %}" class="perfil-circulo" title="Mi perfil">
+  {% if request.user.perfil.foto %}
+    <img src="{{ request.user.perfil.foto.url }}" alt="Mi perfil">
+  {% else %}
+    {{ request.user.username|first|upper }}
+  {% endif %}
+</a>
+{% endif %}
+<!-- ===== FIN CIRCULO PERFIL ===== -->
+
+<!-- ===== ENCABEZADO SUPERIOR - UNICO, IGUAL QUE EN INICIO ===== -->
+<header class="menu-top">
+  <a href="/inicio/" class="menu-logo navegable">CULTURA MAZAHUA</a>
+  <nav class="menu-links">
+    <a href="/inicio/" class="navegable">INICIO</a>
+    <a href="/multimedia/" class="navegable">MULTIMEDIA</a>
+    <a href="/ayuda/" class="navegable menu-activo">AYUDA</a>
+    <a href="/acerca/" class="navegable">ACERCA DE</a>
+  </nav>
+  <a href="{% url 'logout' %}" class="navegable btn-salir-top">Cerrar Sesión</a>
+</header>
+<!-- ===== FIN ENCABEZADO ===== -->
+
+<div class="ayuda-box">
+<center>
+<h1 style="color:#FFDF8A;letter-spacing:2px;font-weight:900">AYUDA</h1>
+<p style="color:white"><b>¿Donde podemos saber mas<br>sobre el tema?</b></p>
+<a href="https://atlas.inpi.gob.mx/mazahuas-etnografia/" target="_blank" class="navegable" style="color:#7AB8E6;font-weight:bold;background:rgba(255,255,255,0.9);padding:3px 8px;border-radius:6px;word-break:break-all">atlas.inpi.gob.mx</a><br><br>
+<p style="color:white"><b>¿Con quien podemos<br>comunicarnos?</b></p>
+<a href="https://wa.me/527221813860?text=Hola,%20necesito%20ayuda%20sobre%20la%20cultura%20mazahua" target="_blank" class="navegable" style="color:#FF7A8A;font-size:20px;font-weight:900;background:white;padding:4px 14px;border-radius:20px;text-decoration:none;box-shadow:0 0 12px rgba(255,122,138,0.4)">7221813860</a><br><br>
+<p style="color:#FFDF8A"><u><b>Informacion sacada de google</b></u></p><br><br>
+<a href="/inicio/" class="navegable"><button>ATRAS</button></a>
+<a href="/acerca/" class="navegable"><button>ACERCA DE</button></a>
+</center>
+</div>
+
+<!-- ===== NAVEGACION CON FLECHAS - UNICA, YA LIMPIA ===== -->
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const items = Array.from(document.querySelectorAll('.navegable, .tarjeta, .btn, .btn-nav, .btn-maps, .btn-galeria, .btn-degradado, button, input'));
+  const visibles = items.filter(el => el.offsetParent !== null && !el.classList.contains('apagado'));
+  if(!visibles.length) return;
+
+  let index = 0;
+  function pintar(){
+    visibles.forEach(el => el.classList.remove('seleccionado'));
+    visibles[index].classList.add('seleccionado');
+    visibles[index].scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+  pintar();
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+      e.preventDefault();
+      index = (index + 1) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      index = (index - 1 + visibles.length) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      visibles[index].click();
+      if(visibles[index].tagName === 'A' && visibles[index].href){
+        window.location.href = visibles[index].href;
+      }
+    }
+  });
+
+  visibles.forEach((el, i) => {
+    el.addEventListener('mouseenter', () => { index = i; pintar(); });
+    el.addEventListener('click', () => { index = i; pintar(); });
+  });
+});
+</script>
+<!-- ===== FIN NAVEGACION ===== -->
+
+<!-- ===== ENCABEZADO QUE SE ESCONDE AL BAJAR Y APARECE AL SUBIR ===== -->
+<script>
+let ultimaPos = window.scrollY;
+const header = document.querySelector('.menu-top');
+window.addEventListener('scroll', function(){
+  let posActual = window.scrollY;
+  if(posActual > ultimaPos && posActual > 80){
+    header.classList.add('oculto');
+  } else if(posActual < ultimaPos){
+    header.classList.remove('oculto');
+  }
+  ultimaPos = posActual;
+});
+</script>
+<!-- ===== FIN ENCABEZADO QUE SE ESCONDE ===== -->
+
+</body>
+</html>

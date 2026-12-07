@@ -1,0 +1,162 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'visitantes/CSS/inicio.css' %}">
+<title>CULTURA MAZAHUA</title>
+
+<style>
+/* ===== ENCABEZADO QUE SE ESCONDE AL BAJAR ===== */
+.menu-top{
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+.menu-top.oculto{
+  transform: translateY(-110%);
+}
+
+/* ===== FONDO NUEVO - TU IMAGEN img161.jpeg ===== */
+body{
+  background-image: url("{% static 'visitantes/img/img161.jpeg' %}");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-color: #fff7e8;
+}
+</style>
+
+</head>
+<body>
+
+<!-- ===== CIRCULO PERFIL ===== -->
+{% if request.user.is_authenticated %}
+<a href="{% url 'perfil' %}" class="perfil-circulo" title="Mi perfil">
+  {% if request.user.perfil.foto %}
+    <img src="{{ request.user.perfil.foto.url }}" alt="Mi perfil">
+  {% else %}
+    {{ request.user.username|first|upper }}
+  {% endif %}
+</a>
+{% endif %}
+<!-- ===== FIN CIRCULO PERFIL ===== -->
+
+<!-- ===== ENCABEZADO SUPERIOR ===== -->
+<header class="menu-top">
+  <a href="/inicio/" class="menu-logo navegable">CULTURA MAZAHUA</a>
+  <nav class="menu-links">
+    <a href="/inicio/" class="navegable menu-activo">INICIO</a>
+    {% for c in categorias %}
+    <a href="{% url 'categoria_detalle' c.id %}" class="navegable">{{ c.nombre|upper }}</a>
+    {% endfor %}
+    <a href="/multimedia/" class="navegable">MULTIMEDIA</a>
+    <a href="/ayuda/" class="navegable">AYUDA</a>
+  </nav>
+
+  <!-- ARREGLADO: logout ahora es POST con CSRF, ya no es <a> -->
+  <form method="post" action="{% url 'logout' %}" style="margin:0; padding:0;">
+    {% csrf_token %}
+    <button type="submit" class="navegable btn-salir-top" style="border:none; cursor:pointer; width:auto;">Cerrar Sesión</button>
+  </form>
+</header>
+<!-- ===== FIN ENCABEZADO ===== -->
+
+<div class="inicio-box">
+
+<h1 style="color:#0f4407;letter-spacing:3px;font-weight:900;margin:0 0 25px 0">INICIO</h1>
+
+<!-- CATEGORIAS EN HORIZONTAL -->
+<div class="categorias">
+{% for c in categorias %}
+  <a href="{% url 'categoria_detalle' c.id %}" class="categoria-item navegable">
+    <img src="{% static 'visitantes/img/' %}{{ c.nombre_imagen }}" class="foto-mazahua" alt="{{ c.nombre }}">
+    <span class="link-mazahua">{{ c.nombre|upper }}</span>
+  </a>
+{% empty %}
+<p style="color:#fff;">No hay categorías todavía</p>
+{% endfor %}
+</div>
+
+<div style="margin-top:15px">
+<a href="/bienvenida/" class="navegable" style="color:#93e7f1;text-decoration:none;margin-right:20px">ATRAS</a>
+<a href="/multimedia/" class="navegable"><button class="btn4">MULTIMEDIA</button></a>
+<a href="/ayuda/" class="navegable" style="color:#FF8EC7;font-weight:bold;text-decoration:none">AYUDA</a>
+</div>
+</div>
+
+<!-- ===== NAVEGACION CORREGIDA: LADOS = MOVERSE, ABAJO/ARRIBA = BAJAR/SUBIR PAGINA ===== -->
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const items = Array.from(document.querySelectorAll('.navegable, .categoria-item'))
+    .filter(el => el.offsetParent !== null);
+
+  if(!items.length) return;
+  let indice = 0;
+
+  function marcar(i){
+    items.forEach(el => el.classList.remove('seleccionado'));
+    indice = (i + items.length) % items.length;
+    items[indice].classList.add('seleccionado');
+    // Solo lo pone en vista si está fuera de pantalla, no fuerza el scroll
+    items[indice].scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+  marcar(0);
+
+  document.addEventListener('keydown', function(e){
+    // DERECHA / IZQUIERDA = moverse entre botones
+    if(e.key === 'ArrowRight'){
+      e.preventDefault();
+      marcar(indice + 1);
+    }
+    if(e.key === 'ArrowLeft'){
+      e.preventDefault();
+      marcar(indice - 1);
+    }
+
+    // ABAJO / ARRIBA = bajar y subir la página de inmediato, estés donde estés
+    // Ya NO le ponemos preventDefault para que el navegador sí baje la página
+    if(e.key === 'ArrowDown'){
+      window.scrollBy({top: 250, behavior:'smooth'});
+      // También movemos el seleccionado al siguiente para que no se quede atrás
+      marcar(indice + 1);
+    }
+    if(e.key === 'ArrowUp'){
+      window.scrollBy({top: -250, behavior:'smooth'});
+      marcar(indice - 1);
+    }
+
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      items[indice].click();
+    }
+  });
+
+  items.forEach((el, i) => {
+    el.addEventListener('mouseenter', () => marcar(i));
+  });
+});
+</script>
+<!-- ===== FIN NAVEGACION ===== -->
+
+<!-- ===== ENCABEZADO QUE SE ESCONDE AL BAJAR Y APARECE AL SUBIR ===== -->
+<script>
+let ultimaPos = window.scrollY;
+const header = document.querySelector('.menu-top');
+
+window.addEventListener('scroll', function(){
+  let posActual = window.scrollY;
+  if(posActual > ultimaPos && posActual > 80){
+    header.classList.add('oculto');
+  }
+  else if(posActual < ultimaPos){
+    header.classList.remove('oculto');
+  }
+  ultimaPos = posActual;
+});
+</script>
+<!-- ===== FIN ENCABEZADO QUE SE ESCONDE ===== -->
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background:radial-gradient(ellipse at bottom, #6a6a7a 0%, #2a2a32 100%);font-family:'Segoe UI',sans-serif}
+.box{width:70%;max-width:300px;background:linear-gradient(135deg, rgba(200,200,200,0.35), rgba(150,150,150,0.25), rgba(180,180,180,0.32));backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.18);border-radius:18px;padding:30px 22px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.4);margin-top:30px}
+button{border:none;border-radius:100px;padding:10px 28px;font-weight:900;cursor:pointer;margin:6px;width:160px}
+.btn1{background:linear-gradient(90deg, #7AB8E6, #9AC8EB);color:white}
+.btn2{background:linear-gradient(90deg, #FF7A8A, #FF8EC7);color:white}
+.btn3{background:linear-gradient(90deg, #FFDF8A, #FFE9A8);color:#555}
+.btn4{background:linear-gradient(90deg, #44e0af, #ea689c);color:#555}
+dialog#popupBienvenida{border:none;border-radius:22px;width:88%;max-width:330px;background:#f2f2f2;box-shadow:0 15px 35px rgba(0,0,0,0.5);padding:28px 20px;text-align:center}
+dialog#popupBienvenida::backdrop{background:rgba(0,0,0,0.6);backdrop-filter:blur(6px)}
+.btn-degradado{background:linear-gradient(90deg, #FF7A9E, #8AB8E6);color:white;border:2px solid #FFC74A;border-radius:100px;padding:10px 32px;font-weight:900;cursor:pointer;font-size:15px}
+
+/* ===== ENCABEZADO SUPERIOR - NUEVO ===== */
+.menu-top{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:12px 20px;
+  box-sizing:border-box;
+  background:rgba(0,0,0,0.35);
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.menu-logo{
+  color:#FFDF8A;
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:16px;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.menu-links{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.menu-links a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:900;
+  font-size:12px;
+  letter-spacing:1px;
+  padding:8px 14px;
+  border-radius:100px;
+  background:rgba(255,255,255,0.12);
+}
+.menu-links a.menu-activo{
+  background:#FFDF8A;
+  color:#333;
+}
+.btn-salir-top{
+  background:#e74c3c;
+  color:#fff;
+  padding:7px 14px;
+  border-radius:100px;
+  font-weight:900;
+  font-size:12px;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+/* ===== SELECCIONADO CON FLECHAS - NUEVO ===== */
+.navegable{
+  outline:none;
+}
+.navegable.seleccionado{
+  outline:3px solid #FFDF8A !important;
+  outline-offset:3px;
+  box-shadow:0 0 0 4px rgba(255,223,138,0.5), 0 10px 25px rgba(0,0,0,0.5) !important;
+  transform:scale(1.03);
+}
+.menu-links a.navegable.seleccionado{
+  background:#FFDF8A;
+  color:#333;
+}
+
+@media (max-width: 650px){
+  .menu-top{
+    flex-direction:column;
+    padding:10px;
+  }
+  .menu-links{
+    gap:6px;
+  }
+}
+
+/* ===== CIRCULO PERFIL - ESQUINA SUPERIOR IZQUIERDA ===== */
+.perfil-circulo{
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 9999;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #FFDF8A;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 20px;
+  text-decoration: none;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  flex-shrink: 0;
+}
+.perfil-circulo img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Para que el logo no quede debajo del circulo */
+.menu-top{
+  padding-left: 68px;
+}
+@media (max-width: 650px){
+  .menu-top{
+    padding-left: 10px;
+    padding-top: 60px;
+  }
+  .perfil-circulo{
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,240 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'visitantes/CSS/categoria_detalle.css' %}?v=2">
+<title>{{ categoria.nombre }}</title>
+
+<style>
+/* ===== ENCABEZADO QUE SE ESCONDE AL BAJAR ===== */
+.menu-top{
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+.menu-top.oculto{
+  transform: translateY(-110%);
+}
+
+/* ===== FONDO NUEVO - FORZADO PARA QUE SI SE VEA ===== */
+body{
+  background-image: url('/static/visitantes/img/img162.jpeg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  background-color: #fff7e8 !important;
+}
+/* Tarjeta más blanca para que se lea */
+.inicio-box{
+  max-width: 600px !important;
+  background: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(255,255,255,0.65)) !important;
+  border-width: 14px !important;
+}
+/* Letras que si se ven */
+.texto h3{ color:#4A2C00 !important; }
+.texto p{ color:#333 !important; }
+.texto small{ color:#0B5A7A !important; }
+</style>
+
+</head>
+<body>
+
+<!-- ===== CIRCULO PERFIL ===== -->
+{% if request.user.is_authenticated %}
+<a href="{% url 'perfil' %}" class="perfil-circulo" title="Mi perfil">
+  {% if request.user.perfil.foto %}
+    <img src="{{ request.user.perfil.foto.url }}" alt="Mi perfil">
+  {% else %}
+    {{ request.user.username|first|upper }}
+  {% endif %}
+</a>
+{% endif %}
+<!-- ===== FIN CIRCULO PERFIL ===== -->
+
+<!-- ===== ENCABEZADO SUPERIOR - UNICO, IGUAL QUE EN INICIO ===== -->
+<header class="menu-top">
+  <a href="/inicio/" class="menu-logo navegable">CULTURA MAZAHUA</a>
+  <nav class="menu-links">
+    <a href="/inicio/" class="navegable">INICIO</a>
+    <a href="{% url 'categoria_detalle' categoria.id %}" class="navegable menu-activo">{{ categoria.nombre|upper }}</a>
+    <a href="/multimedia/" class="navegable">MULTIMEDIA</a>
+    <a href="/ayuda/" class="navegable">AYUDA</a>
+  </nav>
+  <a href="{% url 'logout' %}" class="navegable btn-salir-top">Cerrar Sesión</a>
+</header>
+<!-- ===== FIN ENCABEZADO ===== -->
+
+<img src="{% static 'visitantes/img/img132.jpeg' %}" class="lineas-fondo lineas-izq" alt="">
+<img src="{% static 'visitantes/img/img132.jpeg' %}" class="lineas-fondo lineas-der" alt="">
+
+{% if categoria.nombre|upper == "LUGARES" %}
+  <img src="{% static 'visitantes/img/img125.jpeg' %}" class="foto-lado foto-izq" alt="">
+  <img src="{% static 'visitantes/img/img126.jpeg' %}" class="foto-lado foto-der" alt="">
+{% elif categoria.nombre|upper == "ARTESANIAS" %}
+  <img src="{% static 'visitantes/img/img127.jpeg' %}" class="foto-lado foto-izq" alt="">
+  <img src="{% static 'visitantes/img/img128.jpeg' %}" class="foto-lado foto-der" alt="">
+{% elif categoria.nombre|upper == "GASTRONOMIA" %}
+  <img src="{% static 'visitantes/img/img129.jpeg' %}" class="foto-lado foto-izq" alt="">
+  <img src="{% static 'visitantes/img/img130.jpeg' %}" class="foto-lado foto-der" alt="">
+{% endif %}
+
+<div class="inicio-box">
+<h1 style="color:#4A2C00;letter-spacing:3px;font-weight:900;text-shadow:1px 1px 0px white">{{ categoria.nombre|upper }}</h1>
+
+<!-- NUEVO - BARRA CON SUGERENCIAS MIENTRAS ESCRIBES -->
+<div style="position:relative;">
+  <form method="GET" class="busqueda" style="margin-bottom:0;">
+    <input type="text" id="buscador" name="q" value="{{ q }}" placeholder="Buscar en {{ categoria.nombre }}... Ej: Chalmita, Mirador..." autocomplete="off">
+    <button type="submit">Buscar 🔍</button>
+    {% if q %}
+    <a href="?" class="limpiar">X</a>
+    {% endif %}
+  </form>
+  <div id="sugerencias" style="display:none; position:absolute; top:48px; left:0; right:0; background:white; border-radius:14px; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,0.4); z-index:99; text-align:left;"></div>
+</div>
+
+{% if q %}
+  <p style="color:#333;font-size:14px;margin:15px 0 20px 0;">Buscando: "<b style="color:#0B5A7A">{{ q }}</b>"</p>
+{% endif %}
+
+{% for img in imagenes %}
+  <a href="{% url 'lugar_detalle' img.id %}" class="tarjeta navegable {% if forloop.counter|divisibleby:2 %}derecha{% endif %}">
+    <img src="{% static 'visitantes/img/' %}{{ img.nombre_imagen }}" class="foto-mazahua">
+    <div class="texto">
+      <h3>{{ img.titulo }}</h3>
+      <p>{{ img.descripcion }}</p>
+      <br>
+      <small>VER MÁS →</small>
+    </div>
+  </a>
+{% empty %}
+  {% if q %}
+    <p style="color:#333">No se encontró ningún lugar con "{{ q }}" en {{ categoria.nombre }}.</p>
+    <a href="?" style="color:#0B5A7A;font-weight:900">Ver todos los lugares</a>
+  {% else %}
+    <p style="color:#333">Aún no hay imágenes en esta categoría.</p>
+  {% endif %}
+{% endfor %}
+
+<div style="margin-top:10px">
+  {% if imagenes.has_previous %}
+    <a href="?page={{ imagenes.previous_page_number }}{% if q %}&q={{ q }}{% endif %}" class="btn-nav navegable">← VOLVER</a>
+  {% else %}
+    <a href="/inicio/" class="btn-nav navegable">← VOLVER</a>
+  {% endif %}
+  <span style="color:#333;font-weight:900;margin:0 5px">Página {{ imagenes.number }} de {{ imagenes.paginator.num_pages }}</span>
+  {% if imagenes.has_next %}
+    <a href="?page={{ imagenes.next_page_number }}{% if q %}&q={{ q }}{% endif %}" class="btn-nav navegable">SIGUIENTE →</a>
+  {% else %}
+    <span class="btn-nav apagado">SIGUIENTE →</span>
+  {% endif %}
+</div>
+
+<br>
+<a href="/inicio/" class="navegable" style="color:#0B5A7A;text-decoration:none;font-weight:900">← VOLVER A INICIO</a>
+</div>
+
+<script>
+const input = document.getElementById('buscador');
+const caja = document.getElementById('sugerencias');
+let tiempo;
+
+input.addEventListener('input', function(){
+  const texto = this.value.trim();
+  clearTimeout(tiempo);
+  if(texto.length < 2){
+    caja.style.display = 'none';
+    return;
+  }
+  tiempo = setTimeout(() => {
+    fetch(`/categoria/{{ categoria.id }}/sugerencias/?q=${encodeURIComponent(texto)}`)
+      .then(r => r.json())
+      .then(data => {
+        if(data.resultados.length === 0){
+          caja.innerHTML = '<p style="padding:12px; margin:0; color:#333; font-size:14px;">No hay coincidencias...</p>';
+        } else {
+          caja.innerHTML = data.resultados.map(lugar => `
+            <a href="/lugar/${lugar.id}/" style="display:flex; align-items:center; gap:10px; padding:10px 12px; text-decoration:none; border-bottom:1px solid #eee;">
+              <img src="/static/visitantes/img/${lugar.imagen}" style="width:50px; height:40px; object-fit:cover; border-radius:8px;">
+              <span style="color:#333; font-weight:700; font-size:14px;">${lugar.titulo}</span>
+            </a>
+          `).join('');
+        }
+        caja.style.display = 'block';
+      });
+  }, 200);
+});
+
+document.addEventListener('click', function(e){
+  if(!e.target.closest('#buscador') && !e.target.closest('#sugerencias')){
+    caja.style.display = 'none';
+  }
+});
+</script>
+
+<!-- ===== NAVEGACION CON FLECHAS - UNICA, YA LIMPIA ===== -->
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const items = Array.from(document.querySelectorAll('.navegable, .tarjeta, .btn, .btn-nav, .btn-maps, .btn-galeria, .btn-degradado, button, input'));
+  const visibles = items.filter(el => el.offsetParent !== null && !el.classList.contains('apagado'));
+  if(!visibles.length) return;
+
+  let index = 0;
+  function pintar(){
+    visibles.forEach(el => el.classList.remove('seleccionado'));
+    visibles[index].classList.add('seleccionado');
+    visibles[index].scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+  pintar();
+
+  document.addEventListener('keydown', function(e){
+    if(document.activeElement && document.activeElement.id === 'buscador'){
+      if(e.key !== 'ArrowDown') return;
+    }
+    if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+      e.preventDefault();
+      index = (index + 1) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      index = (index - 1 + visibles.length) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      visibles[index].click();
+      if(visibles[index].tagName === 'A' && visibles[index].href){
+        window.location.href = visibles[index].href;
+      }
+    }
+  });
+
+  visibles.forEach((el, i) => {
+    el.addEventListener('mouseenter', () => { index = i; pintar(); });
+    el.addEventListener('click', () => { index = i; pintar(); });
+  });
+});
+</script>
+<!-- ===== FIN NAVEGACION ===== -->
+
+<!-- ===== ENCABEZADO QUE SE ESCONDE AL BAJAR Y APARECE AL SUBIR ===== -->
+<script>
+let ultimaPos = window.scrollY;
+const header = document.querySelector('.menu-top');
+window.addEventListener('scroll', function(){
+  let posActual = window.scrollY;
+  if(posActual > ultimaPos && posActual > 80){
+    header.classList.add('oculto');
+  } else if(posActual < ultimaPos){
+    header.classList.remove('oculto');
+  }
+  ultimaPos = posActual;
+});
+</script>
+<!-- ===== FIN ENCABEZADO QUE SE ESCONDE ===== -->
+
+</body>
+</html>

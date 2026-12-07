@@ -1,0 +1,251 @@
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:center;
+  /* ===== FONDO NUEVO - TU IMAGEN img161.jpeg ===== */
+  background-image: url('/static/visitantes/img/img161.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-color: #fff7e8;
+  font-family:sans-serif;
+  padding:0 0 20px 0;
+}
+
+.inicio-box{
+  width:88%;
+  max-width:720px;
+  margin-top:15px;
+  background:linear-gradient(135deg, rgba(180,210,210,0.30), rgba(140,170,180,0.22), rgba(122,184,230,0.28));
+  backdrop-filter:blur(18px);
+  /* MARCO CORREGIDO PARA CSS SEPARADO */
+  border:14px solid transparent;
+  border-image-source: url('/static/visitantes/img/img1.jpeg');
+  border-image-slice: 30;
+  border-image-repeat: round;
+  padding:20px 20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* ===== LETRAS QUE SI SE VEN SOBRE EL FONDO CLARITO ===== */
+.inicio-box h1{
+  color:#4A2C00 !important;
+  text-shadow:1px 1px 0px white;
+}
+.inicio-box a[href="/bienvenida/"]{
+  color:#0B5A7A !important;
+  font-weight:900 !important;
+}
+.inicio-box a[href="/ayuda/"]{
+  color:#B3005A !important;
+  font-weight:900 !important;
+}
+
+/* === CATEGORIAS EN HORIZONTAL === */
+.categorias{
+  display:flex;
+  flex-direction:row;
+  justify-content:center;
+  align-items:stretch;
+  gap:16px;
+  flex-wrap:wrap;
+  margin: 5px 0 10px 0;
+}
+
+.categoria-item{
+  flex: 1 1 160px;
+  max-width: 200px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 12px 10px 14px 10px;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  text-decoration: none;
+  display: block;
+}
+
+.categoria-item:hover{
+  transform: translateY(-6px) scale(1.03);
+  background: rgba(255,255,255,0.22);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+.foto-mazahua{
+  width:100%;
+  height:auto;
+  aspect-ratio: 4 / 4.5;
+  object-fit:cover;
+  object-position: top center;
+  border-radius:12px;
+  border:2px solid #7AB8E6;
+  box-shadow:0 0 12px rgba(122,184,230,0.6);
+  display:block;
+  margin:0 auto 8px auto;
+  background:#444;
+}
+
+.link-mazahua{
+  font-weight:900;
+  text-decoration:none;
+  background:rgba(255,255,255,0.9);
+  padding:6px 12px;
+  border-radius:100px;
+  display:inline-block;
+  font-size:13px;
+  color:#3A8AC0;
+  letter-spacing: 1px;
+}
+button{
+    border:none;
+    border-radius:100px;
+    padding:5px 28px;
+    font-weight:900;
+    cursor:pointer;
+    margin:6px;
+    width:150px
+}
+.btn4{background:linear-gradient(90deg, #44e0af, #ea689c);color:#fff !important; text-shadow:1px 1px 2px rgba(0,0,0,0.4)}
+.btn-salir{
+  background:#e74c3c;
+  color:#fff;
+  padding:6px 14px;
+  border-radius:100px;
+  font-weight:900;
+  font-size:12px;
+  text-decoration:none;
+  display:inline-block;
+}
+
+/* En celular se acomodan solas, no se apachurran */
+@media (max-width: 650px){
+  .categorias{ gap:10px; }
+  .categoria-item{ flex: 1 1 120px; max-width: 150px; }
+  .foto-mazahua{ height:110px; }
+}
+
+/* ===== ENCABEZADO SUPERIOR - NUEVO ===== */
+.menu-top{
+width:100%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+padding:12px 20px;
+box-sizing:border-box;
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+z-index:100;
+}
+.menu-logo{
+color:#FFDF8A;
+font-weight:900;
+letter-spacing:2px;
+font-size:16px;
+text-decoration:none;
+white-space:nowrap;
+}
+.menu-links{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+justify-content:center;
+}
+.menu-links a{
+color:#fff;
+text-decoration:none;
+font-weight:900;
+font-size:12px;
+letter-spacing:1px;
+padding:8px 14px;
+border-radius:100px;
+background:rgba(255,255,255,0.12);
+}
+.menu-links a.menu-activo{
+background:#FFDF8A;
+color:#333;
+}
+.btn-salir-top{
+background:#e74c3c;
+color:#fff;
+padding:7px 14px;
+border-radius:100px;
+font-weight:900;
+font-size:12px;
+text-decoration:none;
+white-space:nowrap;
+}
+
+/* ===== SELECCIONADO CON FLECHAS - NUEVO ===== */
+.navegable{
+outline:none;
+}
+.navegable.seleccionado{
+outline:3px solid #FFDF8A !important;
+outline-offset:3px;
+box-shadow:0 0 0 4px rgba(255,223,138,0.5), 0 12px 25px rgba(0,0,0,0.35) !important;
+transform:scale(1.03);
+}
+.menu-links a.navegable.seleccionado{
+background:#FFDF8A;
+color:#333;
+}
+
+@media (max-width: 650px){
+.menu-top{
+  flex-direction:column;
+  padding:10px;
+}
+.menu-links{
+  gap:6px;
+}
+}
+
+/* ===== CIRCULO PERFIL - ESQUINA SUPERIOR IZQUIERDA ===== */
+.perfil-circulo{
+position: fixed;
+top: 8px;
+left: 12px;
+z-index: 9999;
+width: 46px;
+height: 46px;
+border-radius: 50%;
+overflow: hidden;
+background: #FFDF8A;
+color: #333;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 900;
+font-size: 20px;
+text-decoration: none;
+border: 2px solid #fff;
+box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+flex-shrink: 0;
+}
+.perfil-circulo img{
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+/* Para que el logo no quede debajo del circulo */
+.menu-top{
+padding-left: 68px;
+}
+@media (max-width: 650px){
+.menu-top{
+  padding-left: 10px;
+  padding-top: 60px;
+}
+.perfil-circulo{
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+}

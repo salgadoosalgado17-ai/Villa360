@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'visitantes/CSS/artesanias.css' %}">
+<title>Lugares Mazahuas</title>
+</head>
+<body>
+
+<div class="wrapper">
+  <!-- BOTON SIGUIENTE - VA FUERA DEL BOX PERO DENTRO DEL WRAPPER -->
+  <a href="/artesanias2/" class="btn btn-siguiente">SIGUIENTE</a>
+
+  <div class="box">
+    <h1>ARTESANIAS MAZAHUAS</h1>
+
+    <div class="card izq" onclick="verLugar(1)">
+      <div class="img-zoom"><img src="{% static 'visitantes/img/img13.jpeg' %}" alt="Chalmita"></div>
+      <p class="titulo">BLUSA BORDADA</p>
+      <p class="desc">Prenda atractiva con diseño bordado hecha a mano con amplios diseños atractivos.</p>
+    </div>
+
+    <div class="card der" onclick="verLugar(2)">
+      <div class="img-zoom"><img src="{% static 'visitantes/img/img14.jpeg' %}" alt="Mariposa"></div>
+      <p class="titulo">QUEXQUEMTL MAZAHUA</p>
+      <p class="desc">Prenda de textil hecho a base de tejidos a mano y diseños en bordado.</p>
+    </div>
+
+    <div class="card izq" onclick="verLugar(3)">
+      <div class="img-zoom"><img src="{% static 'visitantes/img/img15.jpeg' %}" alt="Valle"></div>
+      <p class="titulo">CAMINO DE MESA</p>
+      <p class="desc">Lindo diseño de boradado mazahua utilizado en manteles para mesas.</p>
+    </div>
+
+    <!-- BOTON ATRAS - DENTRO DEL BOX -->
+    <a href="/inicio/" class="btn btn-atras">ATRAS</a>
+  </div>
+</div>
+
+<script>
+function verLugar(id){ window.location.href = '/detalle-lugar/?lugar=' + id; }
+</script>
+</body>
+</html>

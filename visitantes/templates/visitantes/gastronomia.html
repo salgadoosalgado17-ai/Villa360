@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GASTRONOMIA MAZAHUA</title>
+<link rel="stylesheet" href="{% static 'visitantes/CSS/gastronomia.css' %}">
+</head>
+<body>
+<div class="box">
+<h1>GASTRONOMIA MAZAHUA</h1>
+
+<div class="lista">
+
+  <div class="card" onclick="verGastro(1)">
+    <div class="img-zoom"><img src="{% static 'visitantes/img/img19.jpeg' %}"></div>
+    <p class="titulo">TAMALES DE OLLA</p>
+    <p class="desc">Deliciosos tamales envueltos en hoja de plátano con mole rojo</p>
+  </div>
+
+  <div class="card" onclick="verGastro(2)">
+    <div class="img-zoom"><img src="{% static 'visitantes/img/img20.jpeg' %}"></div>
+    <p class="titulo">PULQUE MAZAHUA</p>
+    <p class="desc">Bebida tradicional fermentada del maguey, natural y curado</p>
+  </div>
+
+  <div class="card" onclick="verGastro(3)">
+    <div class="img-zoom"><img src="{% static 'visitantes/img/img25.jpeg' %}"></div>
+    <p class="titulo">TORTILLAS HECHAS A MANO</p>
+    <p class="desc">Tortillas de maíz criollo hechas en comal de barro</p>
+  </div>
+
+</div>
+
+<div class="botones">
+    <button onclick="window.location.href= '/inicio/'" class="btn-atras">ATRAS</button>
+    <button onclick="window.location.href= '/gastronomia2/'" class="btn-siguiente">SIGUIENTE</button>
+  </div>
+
+</div>
+
+<script>
+function verGastro(id){
+  window.location.href = '/detalle-gastronomia/?platillo=' + id;
+}
+</script>
+</body>
+</html>

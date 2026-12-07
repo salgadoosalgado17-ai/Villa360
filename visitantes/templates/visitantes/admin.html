@@ -1,0 +1,170 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel de Administrador</title>
+<link rel="stylesheet" href="{% static 'visitantes/CSS/admin.css' %}">
+</head>
+<body>
+
+<h1>Panel de Administrador</h1>
+<p style="text-align:center;">Bienvenido, {{ request.user.username }} | <a href="{% url 'inicio' %}">Ir a Inicio como usuario</a></p>
+
+<div class="caja">
+    <h2>Usuarios registrados</h2>
+    <table>
+        <tr><th>Usuario</th><th>Correo</th><th>Acción</th></tr>
+        {% for u in usuarios %}
+        <tr>
+            <td>{{ u.first_name }} - {{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+                <div class="accion">
+                    <a href="{% url 'editar_usuario' u.id %}" class="btn-editar">Editar</a>
+                    <form method="POST" action="{% url 'eliminar_usuario' u.id %}" onsubmit="return confirm('¿Eliminar a {{ u.username }}?')">
+                        {% csrf_token %}
+                        <button class="btn-eliminar" type="submit">Eliminar usuario</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% empty %}<tr><td colspan="3">No hay usuarios</td></tr>{% endfor %}
+    </table>
+</div>
+
+<div class="caja">
+    <h2>Categorías</h2>
+    <form method="POST" action="{% url 'agregar_categoria' %}">
+        {% csrf_token %}
+        <input type="text" name="nombre" placeholder="Nueva categoría" required>
+        <br><br>
+        <input type="text" name="nombre_imagen" placeholder="Nombre de la imagen Ej: img6.jpeg" required>
+        <br><br>
+        <button class="btn-agregar" type="submit">Agregar</button>
+    </form>
+    <p style="color:#aaa;font-size:13px;">La imagen debe estar en: visitantes/static/visitantes/img/ <br>Ej: si escribes img6.jpeg, debe existir ese archivo ahí.</p>
+    <table>
+        <tr><th>Nombre</th><th>Imagen</th><th>Acción</th></tr>
+        {% for c in categorias %}
+        <tr>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.nombre_imagen }}</td>
+            <td>
+                <form method="POST" action="{% url 'eliminar_categoria' c.id %}">
+                    {% csrf_token %}
+                    <button class="btn-eliminar" type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}<tr><td colspan="3">No hay categorías</td></tr>{% endfor %}
+    </table>
+</div>
+
+<div class="caja">
+    <h2>Imágenes e Información</h2>
+    <form method="POST" action="{% url 'agregar_imagen' %}">
+        {% csrf_token %}
+        <input type="text" name="titulo" placeholder="Título del lugar" required>
+        <br><br>
+        <input type="text" name="nombre_imagen" placeholder="Nombre de la imagen Ej: img10.jpeg" required>
+        <br><br>
+        <input type="text" name="descripcion" placeholder="Descripción del lugar" required>
+        <br><br>
+        <input type="url" name="link_maps" placeholder="Link de Google Maps Ej: https://maps.app.goo.gl/...">
+        <br><br>
+        <select name="categoria" required>
+            <option value="">-- Elige la categoría --</option>
+            {% for c in categorias %}
+            <option value="{{ c.id }}">{{ c.nombre }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <button class="btn-agregar" type="submit">Agregar Imagen</button>
+    </form>
+    <p style="color:#aaa;font-size:13px;">La imagen debe estar en: visitantes/static/visitantes/img/ <br>Ej: si escribes img10.jpeg, debe existir ese archivo ahí.</p>
+    <table>
+        <tr><th>Imagen</th><th>Info</th><th>Categoría</th><th>Maps</th><th>Acción</th></tr>
+        {% for img in imagenes %}
+        <tr>
+            <td><img src="{% static 'visitantes/img/' %}{{ img.nombre_imagen }}"></td>
+            <td>{{ img.titulo }}<br><small>{{ img.descripcion }}</small></td>
+            <td>{{ img.categoria }}</td>
+            <td>{% if img.link_maps %}✅ Sí{% else %}❌ No{% endif %}</td>
+            <td>
+                <div class="accion">
+                    <a href="{% url 'editar_imagen' img.id %}" class="btn-editar">Editar</a>
+                    <form method="POST" action="{% url 'eliminar_imagen' img.id %}">
+                        {% csrf_token %}
+                        <button class="btn-eliminar" type="submit">Eliminar</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% empty %}<tr><td colspan="5">No hay imágenes</td></tr>{% endfor %}
+    </table>
+</div>
+
+<div class="caja">
+    <h2>Galería de cada lugar</h2>
+    <form method="POST" action="{% url 'agregar_galeria' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <!-- CORREGIDO - CAMPO OPCIONAL, SI LO DEJAS VACIO SE PONE EL NOMBRE DEL ARCHIVO, YA NO "None" -->
+        <input type="text" name="nombre" placeholder="Nombre para las fotos (opcional, si lo dejas vacío se usa el nombre del archivo)">
+        <br><br>
+        <select name="categoria" id="categoria_galeria" required>
+            <option value="">-- Elige la categoría de la imagen principal --</option>
+            {% for c in categorias %}
+            <option value="{{ c.id }}">{{ c.nombre }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <select name="imagen_principal" id="imagen_principal" required>
+            <option value="">-- Elige a qué imagen le agregas esta galería --</option>
+            {% for img in imagenes %}
+            <option value="{{ img.id }}" data-categoria="{{ img.categoria.id }}">{{ img.categoria }} - {{ img.titulo }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <p style="color:#aaa;font-size:13px;">Selecciona varias fotos de tu carpeta con Ctrl + clic o Shift + clic:</p>
+        <input type="file" name="imagenes_galeria" accept="image/*" multiple required style="background:#fff;color:#000">
+        <br><br>
+        <button class="btn-agregar" type="submit">Agregar a Galería</button>
+    </form>
+    <table>
+        <tr><th>Foto</th><th>Nombre</th><th>Pertenece a</th><th>Categoría</th><th>Acción</th></tr>
+        {% for g in galerias %}
+        <tr>
+            <td>{% if g.imagen %}<img src="{{ g.imagen.url }}">{% else %}{{ g.nombre_imagen }}{% endif %}</td>
+            <td>{{ g.nombre|default:"Foto" }}</td>
+            <td>{{ g.imagen_principal.titulo }}</td>
+            <td>{{ g.categoria }}</td>
+            <td>
+                <div class="accion">
+                    <a href="{% url 'editar_galeria' g.id %}" class="btn-editar">Editar</a>
+                    <form method="POST" action="{% url 'eliminar_galeria' g.id %}">
+                        {% csrf_token %}
+                        <button class="btn-eliminar" type="submit">Eliminar</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% empty %}<tr><td colspan="5">No hay fotos en galería</td></tr>{% endfor %}
+    </table>
+</div>
+
+<script>
+document.getElementById('categoria_galeria').addEventListener('change', function(){
+    var cat = this.value;
+    var selectImg = document.getElementById('imagen_principal');
+    for(var i=0; i < selectImg.options.length; i++){
+        var opt = selectImg.options[i];
+        if(!opt.value){ opt.style.display=''; continue; }
+        opt.style.display = (opt.getAttribute('data-categoria') == cat) ? '' : 'none';
+    }
+    selectImg.value = "";
+});
+</script>
+
+</body>
+</html>

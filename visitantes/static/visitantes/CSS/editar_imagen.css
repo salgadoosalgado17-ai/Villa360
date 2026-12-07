@@ -1,0 +1,7 @@
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at bottom, #6a6a7a 0%, #2a2a32 100%);font-family:sans-serif}
+.box{width:90%;max-width:400px;background:rgba(255,255,255,0.15);backdrop-filter:blur(18px);border-radius:20px;padding:25px;text-align:center}
+h1{color:#FFDF8A}
+input, select, textarea{width:100%;padding:10px;margin:8px 0;border-radius:10px;border:none;box-sizing:border-box;font-family:sans-serif}
+button{background:#FFDF8A;color:#333;padding:10px 25px;border:none;border-radius:100px;font-weight:900;cursor:pointer}
+a{color:#93e7f1;text-decoration:none;font-weight:900}
+label{color:#fff;font-weight:900;font-size:13px;display:block;text-align:left;margin-top:5px}

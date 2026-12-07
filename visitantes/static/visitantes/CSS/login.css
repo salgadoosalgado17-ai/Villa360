@@ -1,0 +1,114 @@
+/* ===== FONDO GENERAL ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Usa tu fondo tradicional o un tono cálido tipo manta */
+  background-image: url('/static/visitantes/img/img161.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: #FFFDF7;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+
+/* ===== CAJA DEL LOGIN CON MARCO FLORAL BIEN AJUSTADO ===== */
+/* Cambia ".login-box" por la clase o ID que tenga tu cuadro en el HTML */
+.login-box, .contenedor-login, form {
+  width: 90%;
+  max-width: 380px;
+  /* Fondo claro tipo manta artesanal */
+  background: linear-gradient(145deg, rgba(255, 253, 247, 0.94), rgba(255, 243, 224, 0.92));
+  /* Esto evita que el fondo tape tu borde floral */
+  background-clip: padding-box; 
+  /* Marco floral */
+  border: 18px solid transparent;
+  border-image-source: url('/static/visitantes/img/img1.jpeg');
+  border-image-slice: 30;
+  border-image-repeat: round;
+  border-radius: 12px;
+  padding: 25px 22px;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(62, 39, 35, 0.45);
+}
+
+/* ===== TÍTULO "LOGIN" ===== */
+.login-box h1, .login-box h2 {
+  color: #B71C1C; /* Rojo carmesí mazahua */
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 0px #fff, 2px 2px 0px rgba(255, 179, 0, 0.45);
+  margin-bottom: 18px;
+}
+
+/* ===== ETIQUETAS (Usuario / Contraseña) ===== */
+.login-box label {
+  display: block;
+  text-align: left;
+  color: #3E2723; /* Café tierra */
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+/* ===== CAMPOS DE TEXTO (INPUTS) ===== */
+.login-box input[type="text"],
+.login-box input[type="password"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  /* Borde punteado estilo bordado */
+  border: 2px dashed #D81B60; 
+  background-color: #FFFFFF;
+  color: #3E2723;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.login-box input:focus {
+  border-style: solid;
+  border-color: #6A1B9A; /* Morado al escribir */
+  box-shadow: 0 0 8px rgba(216, 27, 96, 0.35);
+}
+
+/* ===== BOTÓN "ENTRAR" ESTILO FAJA TEJIDA ===== */
+.login-box button,
+.login-box input[type="submit"] {
+  width: 100%;
+  padding: 11px;
+  margin-top: 6px;
+  border-radius: 100px;
+  border: 2px dashed #FFFDF7;
+  background: linear-gradient(90deg, #D81B60, #B71C1C, #FFB300);
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 4px 12px rgba(183, 28, 28, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.login-box button:hover {
+  transform: scale(1.03);
+}
+
+/* ===== ENLACE "NO TENGO CUENTA - REGISTRARME" ===== */
+.login-box a {
+  display: inline-block;
+  margin-top: 16px;
+  color: #6A1B9A; /* Morado tradicional */
+  font-weight: 900;
+  font-size: 13px;
+  text-decoration: underline wavy #D81B60;
+}
+
+.login-box a:hover {
+  color: #D81B60;
+}

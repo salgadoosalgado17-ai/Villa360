@@ -1,0 +1,156 @@
+{% load static %}
+
+{# --- CAMBIA TUS FOTOS AQUÍ, SOLO EL NÚMERO --- #}
+{% static 'visitantes/img/img3.jpeg' as foto1 %}
+{% static 'visitantes/img/img29.jpeg' as foto2 %}
+{% static 'visitantes/img/img30.jpeg' as foto3 %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acerca - Cultura Mazahua</title>
+<link rel="stylesheet" href="{% static 'visitantes/CSS/acerca.css' %}">
+
+<style>
+/* ===== ENCABEZADO QUE SE ESCONDE AL BAJAR ===== */
+.menu-top{
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+.menu-top.oculto{
+  transform: translateY(-110%);
+}
+</style>
+
+</head>
+<body>
+
+<!-- ===== CIRCULO PERFIL ===== -->
+{% if request.user.is_authenticated %}
+<a href="{% url 'perfil' %}" class="perfil-circulo" title="Mi perfil">
+  {% if request.user.perfil.foto %}
+    <img src="{{ request.user.perfil.foto.url }}" alt="Mi perfil">
+  {% else %}
+    {{ request.user.username|first|upper }}
+  {% endif %}
+</a>
+{% endif %}
+<!-- ===== FIN CIRCULO PERFIL ===== -->
+
+<!-- ===== ENCABEZADO SUPERIOR - UNICO, IGUAL QUE EN INICIO ===== -->
+<header class="menu-top">
+  <a href="/inicio/" class="menu-logo navegable">CULTURA MAZAHUA</a>
+  <nav class="menu-links">
+    <a href="/inicio/" class="navegable">INICIO</a>
+    <a href="/multimedia/" class="navegable">MULTIMEDIA</a>
+    <a href="/ayuda/" class="navegable">AYUDA</a>
+    <a href="/acerca/" class="navegable menu-activo">ACERCA DE</a>
+  </nav>
+  <a href="{% url 'logout' %}" class="navegable btn-salir-top">Cerrar Sesión</a>
+</header>
+<!-- ===== FIN ENCABEZADO ===== -->
+
+<img src="{% static 'visitantes/img/img132.jpeg' %}" class="lineas-fondo lineas-izq" alt="">
+<img src="{% static 'visitantes/img/img132.jpeg' %}" class="lineas-fondo lineas-der" alt="">
+
+<div class="box">
+<center>
+<h1 class="h1-amarillo" style="font-size:20px">LA COMUNIDAD MAZAHUA</h1>
+</center>
+
+<p>La comunidad Mazahua es una de las culturas mas historicas de Mexico las cuales se identifican por sus bordados coloridos, su lengua Jñatrjo y sus tradiciones que han pasado de generación en generación.</p>
+
+<!-- IMAGEN 1 -->
+<div class="img-espacio">
+<img src="{{ foto1 }}">
+</div>
+
+<h1 class="h1-rosa">¿QUIENES SOMOS?</h1>
+<p>Somos el pueblo originario más numeroso del Estado de México. Ellos mismos se llaman Jñatjo. La palabra Mazahua viene del náhuatl Mazahuacan. Somos conocidos por ser trabajadores, humildes y por mantener viva nuestra lengua materna.</p>
+
+<!-- IMAGEN 2 -->
+<div class="img-espacio">
+<img src="{{ foto2 }}">
+</div>
+
+<h1 class="h1-azul">¿DONDE VIVEN?</h1>
+<p>Desde el siglo XVI ocupan montañas, lomas y valles de clima frio en el noroccidente del Estado de México, principalmente en San Felipe del Progreso, San José del Rincón, Villa de Allende y Villa Victoria.</p>
+
+<!-- IMAGEN 3 -->
+<div class="img-espacio">
+<img src="{{ foto3 }}">
+</div>
+
+<h1 class="h1-fucsia">COSTUMBRES</h1>
+<p>Nos dedicamos a la agricultura del maíz, al bordado de trajes típicos con flores y venados, y a la elaboración de artesanías. Celebramos fiestas patronales con danzas, música de violín y ofrendas.</p>
+
+<br>
+<center>
+<a href="/inicio/" class="navegable"><button class="btn">ATRAS</button></a>
+</center>
+
+</div>
+
+<!-- ===== NAVEGACION CON FLECHAS - UNICA, YA LIMPIA ===== -->
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const items = Array.from(document.querySelectorAll('.navegable, .tarjeta, .btn, .btn-nav, .btn-maps, .btn-galeria, .btn-degradado, button, input'));
+  const visibles = items.filter(el => el.offsetParent !== null && !el.classList.contains('apagado'));
+  if(!visibles.length) return;
+
+  let index = 0;
+  function pintar(){
+    visibles.forEach(el => el.classList.remove('seleccionado'));
+    visibles[index].classList.add('seleccionado');
+    visibles[index].scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+  pintar();
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+      e.preventDefault();
+      index = (index + 1) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      index = (index - 1 + visibles.length) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      visibles[index].click();
+      if(visibles[index].tagName === 'A' && visibles[index].href){
+        window.location.href = visibles[index].href;
+      }
+    }
+  });
+
+  visibles.forEach((el, i) => {
+    el.addEventListener('mouseenter', () => { index = i; pintar(); });
+    el.addEventListener('click', () => { index = i; pintar(); });
+  });
+});
+</script>
+<!-- ===== FIN NAVEGACION ===== -->
+
+<!-- ===== ENCABEZADO QUE SE ESCONDE AL BAJAR Y APARECE AL SUBIR ===== -->
+<script>
+let ultimaPos = window.scrollY;
+const header = document.querySelector('.menu-top');
+window.addEventListener('scroll', function(){
+  let posActual = window.scrollY;
+  if(posActual > ultimaPos && posActual > 80){
+    header.classList.add('oculto');
+  } else if(posActual < ultimaPos){
+    header.classList.remove('oculto');
+  }
+  ultimaPos = posActual;
+});
+</script>
+<!-- ===== FIN ENCABEZADO QUE SE ESCONDE ===== -->
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'visitantes/CSS/bienvenida.css' %}">
+<title>Bienvenida</title>
+
+<style>
+/* ===== ENCABEZADO QUE SE ESCONDE AL BAJAR ===== */
+.menu-top{
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+.menu-top.oculto{
+  transform: translateY(-110%);
+}
+</style>
+
+</head>
+<body>
+
+<!-- ===== CIRCULO PERFIL ===== -->
+{% if request.user.is_authenticated %}
+<a href="{% url 'perfil' %}" class="perfil-circulo" title="Mi perfil">
+  {% if request.user.perfil.foto %}
+    <img src="{{ request.user.perfil.foto.url }}" alt="Mi perfil">
+  {% else %}
+    {{ request.user.username|first|upper }}
+  {% endif %}
+</a>
+{% endif %}
+<!-- ===== FIN CIRCULO PERFIL ===== -->
+
+<!-- ===== ENCABEZADO SUPERIOR - UNICO, IGUAL QUE EN INICIO ===== -->
+<header class="menu-top">
+  <a href="/inicio/" class="menu-logo navegable">CULTURA MAZAHUA</a>
+  <nav class="menu-links">
+    <a href="/inicio/" class="navegable">INICIO</a>
+    <a href="/multimedia/" class="navegable">MULTIMEDIA</a>
+    <a href="/ayuda/" class="navegable">AYUDA</a>
+    <a href="/acerca/" class="navegable">ACERCA DE</a>
+  </nav>
+  <a href="{% url 'logout' %}" class="navegable btn-salir-top">Cerrar Sesión</a>
+</header>
+<!-- ===== FIN ENCABEZADO ===== -->
+
+<div class="box">
+<h1 style="color:#FFDF8A;letter-spacing:3px;font-weight:900">¡BIENVENIDO!</h1>
+<p style="color:white;font-weight:bold">
+{% if user.is_authenticated %}{{ user.first_name|default:user.username }}{% else %}Cultura Mazahua{% endif %}<br>
+<span style="color:#7AB8E6">Una cultura mágica</span></p><br>
+
+<a href="{% url 'inicio' %}" class="navegable"><button class="btn1">INICIO</button></a><br>
+<a href="{% url 'ayuda' %}" class="navegable"><button class="btn2">AYUDA</button></a><br>
+<a href="{% url 'acerca' %}" class="navegable"><button class="btn3">ACERCA</button></a><br>
+<a href="{% url 'multimedia' %}" class="navegable"><button class="btn4">MULTIMEDIA</button></a>
+</div>
+
+<dialog id="popupBienvenida">
+<p style="font-weight:900;color:#333;font-size:18px">¡Bienvenido a la Cultura Mazahua!</p>
+<p style="color:#777;font-size:14px">Tu cuenta ha sido creada correctamente.<br>Explora lugares mágicos, artesanías y gastronomía</p>
+<form method="dialog"><button class="btn-degradado">Aceptar</button></form>
+</dialog>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const popup = document.getElementById('popupBienvenida');
+  // Muestra el popup si viene de registro
+  if (localStorage.getItem('mostrarBienvenida') === 'true' || "{{ mostrar_popup }}" === "True") {
+    popup.showModal();
+    localStorage.removeItem('mostrarBienvenida');
+  }
+});
+</script>
+
+<!-- ===== NAVEGACION CON FLECHAS - UNICA, YA LIMPIA ===== -->
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const items = Array.from(document.querySelectorAll('.navegable, .tarjeta, .btn, .btn-nav, .btn-maps, .btn-galeria, .btn-degradado, button, input'));
+  const visibles = items.filter(el => el.offsetParent !== null && !el.classList.contains('apagado'));
+  if(!visibles.length) return;
+
+  let index = 0;
+  function pintar(){
+    visibles.forEach(el => el.classList.remove('seleccionado'));
+    visibles[index].classList.add('seleccionado');
+    visibles[index].scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+  pintar();
+
+  document.addEventListener('keydown', function(e){
+    // Si el popup está abierto, no navegar con flechas
+    const popupAbierto = document.getElementById('popupBienvenida');
+    if(popupAbierto && popupAbierto.open){
+      return;
+    }
+    if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+      e.preventDefault();
+      index = (index + 1) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      index = (index - 1 + visibles.length) % visibles.length;
+      pintar();
+    }
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      visibles[index].click();
+      if(visibles[index].tagName === 'A' && visibles[index].href){
+        window.location.href = visibles[index].href;
+      }
+    }
+  });
+
+  visibles.forEach((el, i) => {
+    el.addEventListener('mouseenter', () => { index = i; pintar(); });
+    el.addEventListener('click', () => { index = i; pintar(); });
+  });
+});
+</script>
+<!-- ===== FIN NAVEGACION ===== -->
+
+<!-- ===== ENCABEZADO QUE SE ESCONDE AL BAJAR Y APARECE AL SUBIR ===== -->
+<script>
+let ultimaPos = window.scrollY;
+const header = document.querySelector('.menu-top');
+window.addEventListener('scroll', function(){
+  let posActual = window.scrollY;
+  if(posActual > ultimaPos && posActual > 80){
+    header.classList.add('oculto');
+  } else if(posActual < ultimaPos){
+    header.classList.remove('oculto');
+  }
+  ultimaPos = posActual;
+});
+</script>
+<!-- ===== FIN ENCABEZADO QUE SE ESCONDE ===== -->
+
+</body>
+</html>
