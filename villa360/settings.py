@@ -26,7 +26,7 @@ ALLOWED_HOSTS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://*.onrender.com",
+    "https://villa360-web.onrender.com",
 ]
 
 # APLICACIONES
