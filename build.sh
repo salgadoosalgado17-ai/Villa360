@@ -1,5 +1,24 @@
 
-# CREAR O ACTUALIZAR ADMINISTRADOR EN RENDER
+#!/usr/bin/env bash
+set -o errexit
+
+# INSTALAR DEPENDENCIAS
+pip install -r requirements.txt
+
+# ARCHIVOS ESTATICOS
+python manage.py collectstatic --no-input
+
+# MIGRACIONES
+python manage.py migrate
+
+# IMPORTAR CONTENIDO INICIAL SI NO EXISTEN CATEGORIAS
+CATEGORIAS=$(python manage.py shell -c "from visitantes.models import Categoria; print(Categoria.objects.count())" | tail -n 1)
+
+if [ "$CATEGORIAS" = "0" ]; then
+    python manage.py loaddata contenido_villa360.json
+fi
+
+# CREAR O ACTUALIZAR ADMINISTRADOR
 python manage.py shell <<'PY'
 import os
 from django.contrib.auth import get_user_model
